@@ -73,6 +73,30 @@
 
     <!-- Level & XP + Daily Study Streak Header Cards -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Character & Dress-up Card -->
+    <section id="character-card" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
+      <div id="char-stage" class="relative w-24 h-24 rounded-2xl flex items-center justify-center border-2 border-indigo-100 shrink-0 transition-all">
+        <!-- 내 그림(char1.png 등)이 있으면 자동 표시, 없으면 기본 이모지 표시 -->
+        <img id="char-img" src="char1.png" alt="Character" class="w-16 h-16 object-contain hidden" onerror="this.classList.add('hidden'); document.getElementById('char-emoji').classList.remove('hidden');" onload="this.classList.remove('hidden'); document.getElementById('char-emoji').classList.add('hidden');" />
+        <span id="char-emoji" class="text-5xl select-none">🐣</span>
+        <!-- 장착한 악세사리 -->
+        <span id="char-hat" class="absolute -top-2 text-2xl select-none pointer-events-none"></span>
+        <span id="char-glasses" class="absolute top-7 text-xl select-none pointer-events-none"></span>
+        <span id="char-badge" class="absolute -bottom-1 -right-1 text-lg select-none pointer-events-none"></span>
+      </div>
+      <div class="flex-1 text-center sm:text-left space-y-1">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <span id="char-name" class="text-lg font-extrabold text-slate-800">수학 병아리</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">🪙 <span id="coin-display">0</span> 코인</span>
+        </div>
+        <p id="char-bubble" class="text-sm text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-1.5 inline-block">
+          오늘도 수학 단어를 같이 외워볼까요?
+        </p>
+      </div>
+      <button onclick="openShop()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer shrink-0">
+        🛍️ 꾸미기 상점
+      </button>
+    </section>
       <section id="xp-banner" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-3">
         <!-- Populated dynamically by renderXpBanner() -->
       </section>
@@ -631,12 +655,38 @@
 
     // ===== State & LocalStorage Persistence =====
     const STORAGE_KEYS = {
+const STORAGE_KEYS = {
       xp: "mv_xp",
+      coins: "mv_coins",
       streak: "mv_streak",
       lastStudy: "mv_last_study",
       wrong: "mv_wrong_words",
-      history: "mv_history"
+      history: "mv_history",
+      owned: "mv_owned_items",
+      equipped: "mv_equipped_items"
     };
+
+    let state = {
+      xp: Number(localStorage.getItem(STORAGE_KEYS.xp) || 0),
+      coins: Number(localStorage.getItem(STORAGE_KEYS.coins) || 0),
+      streak: Number(localStorage.getItem(STORAGE_KEYS.streak) || 0),
+      lastStudy: localStorage.getItem(STORAGE_KEYS.lastStudy) || "",
+      wrongWords: JSON.parse(localStorage.getItem(STORAGE_KEYS.wrong) || "[]"),
+      history: JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"),
+      ownedItems: JSON.parse(localStorage.getItem(STORAGE_KEYS.owned) || "[]"),
+      equipped: JSON.parse(localStorage.getItem(STORAGE_KEYS.equipped) || '{"hat":"","glasses":"","badge":"","bg":"bg-indigo-50"}')
+    };
+
+    const SHOP_ITEMS = [
+      { id: "hat_grad", slot: "hat", icon: "🎓", name: "학사모", price: 30 },
+      { id: "hat_crown", slot: "hat", icon: "👑", name: "왕관", price: 80 },
+      { id: "glasses_cool", slot: "glasses", icon: "🕶️", name: "선글라스", price: 40 },
+      { id: "glasses_nerd", slot: "glasses", icon: "🤓", name: "수학 안경", price: 25 },
+      { id: "badge_star", slot: "badge", icon: "⭐", name: "골드 스타", price: 35 },
+      { id: "badge_fire", slot: "badge", icon: "🔥", name: "열정 불꽃", price: 50 },
+      { id: "bg_sky", slot: "bg", icon: "🩵", name: "하늘 배경", value: "bg-sky-100", price: 20 },
+      { id: "bg_gold", slot: "bg", icon: "💛", name: "골드 배경", value: "bg-amber-100", price: 60 }
+    ];
 
     let state = {
       xp: Number(localStorage.getItem(STORAGE_KEYS.xp) || 0),
@@ -1198,7 +1248,93 @@
       closeConfirmModal();
       showStats();
     }
+function saveCharacterState() {
+      localStorage.setItem(STORAGE_KEYS.coins, String(state.coins));
+      localStorage.setItem(STORAGE_KEYS.owned, JSON.stringify(state.ownedItems));
+      localStorage.setItem(STORAGE_KEYS.equipped, JSON.stringify(state.equipped));
+    }
 
+    function renderCharacter() {
+      const level = Math.floor(state.xp / 100) + 1;
+      const stages = [
+        { minLv: 1, name: "수학 알", emoji: "🥚", img: "char1.png", msg: "첫 문제를 풀면 부화할 수 있어요!" },
+        { minLv: 2, name: "수학 병아리", emoji: "🐣", img: "char2.png", msg: "좋은 페이스예요! 계속 가볼까요?" },
+        { minLv: 4, name: "수학 학생", emoji: "🦊", img: "char3.png", msg: "실력이 쑥쑥 늘고 있어요!" },
+        { minLv: 7, name: "수학 박사", emoji: "🦉", img: "char4.png", msg: "대단해요! 이제 고난도도 거뜬하죠?" },
+        { minLv: 10, name: "수학 마스터", emoji: "🦁", img: "char5.png", msg: "최고의 Math Vocab 마스터!" }
+      ];
+      let cur = stages[0];
+      stages.forEach(s => { if (level >= s.minLv) cur = s; });
+
+      document.getElementById("char-name").textContent = `Lv.${level} ${cur.name}`;
+      document.getElementById("char-emoji").textContent = cur.emoji;
+      document.getElementById("char-img").src = cur.img;
+      document.getElementById("char-bubble").textContent = cur.msg;
+      document.getElementById("coin-display").textContent = state.coins;
+
+      const stageEl = document.getElementById("char-stage");
+      stageEl.className = `relative w-24 h-24 rounded-2xl flex items-center justify-center border-2 border-indigo-100 shrink-0 transition-all ${state.equipped.bg || "bg-indigo-50"}`;
+
+      const findIcon = id => (SHOP_ITEMS.find(i => i.id === id) || {}).icon || "";
+      document.getElementById("char-hat").textContent = findIcon(state.equipped.hat);
+      document.getElementById("char-glasses").textContent = findIcon(state.equipped.glasses);
+      document.getElementById("char-badge").textContent = findIcon(state.equipped.badge);
+    }
+
+    function openShop() {
+      clearQuizTimer();
+      const content = document.getElementById("content");
+      content.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold text-slate-800">🛍️ 캐릭터 꾸미기 상점</h2>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">보유: 🪙 ${state.coins}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${SHOP_ITEMS.map(item => {
+              const owned = state.ownedItems.includes(item.id);
+              const equipped = state.equipped[item.slot] === (item.slot === "bg" ? item.value : item.id);
+              return `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 text-center space-y-2">
+                  <div class="text-3xl">${item.icon}</div>
+                  <p class="font-bold text-sm text-slate-800">${item.name}</p>
+                  ${owned
+                    ? `<button onclick="toggleEquip('${item.id}')" class="w-full py-1.5 rounded-lg text-xs font-bold cursor-pointer ${equipped ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"}">${equipped ? "장착 중 (해제)" : "장착하기"}</button>`
+                    : `<button onclick="buyItem('${item.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">🪙 ${item.price} 구매</button>`
+                  }
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <button onclick="showWelcome()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">홈으로 돌아가기</button>
+        </div>
+      `;
+    }
+
+    function buyItem(id) {
+      const item = SHOP_ITEMS.find(i => i.id === id);
+      if (!item || state.ownedItems.includes(id)) return;
+      if (state.coins < item.price) {
+        alert("코인이 부족해요! 문제를 풀거나 단어 학습 체크로 코인을 모아보세요.");
+        return;
+      }
+      state.coins -= item.price;
+      state.ownedItems.push(id);
+      state.equipped[item.slot] = item.slot === "bg" ? item.value : item.id;
+      saveCharacterState();
+      renderCharacter();
+      openShop();
+    }
+
+    function toggleEquip(id) {
+      const item = SHOP_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const val = item.slot === "bg" ? item.value : item.id;
+      state.equipped[item.slot] = state.equipped[item.slot] === val ? (item.slot === "bg" ? "bg-indigo-50" : "") : val;
+      saveCharacterState();
+      renderCharacter();
+      openShop();
+    }
     // Init
     renderXpBanner();
     renderStreakBanner();
