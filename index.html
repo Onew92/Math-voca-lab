@@ -1091,8 +1091,18 @@
       studyState.index = (studyState.index + delta + studyState.list.length) % studyState.list.length;
       studyState.flipped = false; renderStudyCard(); speakWord(studyState.list[studyState.index].word);
     }
-    function completeStudyCheck() { addXp(10); recordStudyActivity(); alert("오늘 학습 체크 완료! (+10 XP & +10 코인)"); }
-
+   function completeStudyCheck() {
+      const today = getTodayStr();
+      if (state.lastStudy === today) {
+        alert("오늘은 이미 학습 체크를 완료했어요! 내일 다시 받아보세요.");
+        renderStudyCard();
+        return;
+      }
+      addXp(10);
+      recordStudyActivity();
+      renderStudyCard();
+      alert("오늘 학습 체크 완료! (+10 XP & +10 코인)");
+    }
     function handleSearch(query) {
       const clearBtn = document.getElementById("search-clear");
       const trimmed = query.trim().toLowerCase();
