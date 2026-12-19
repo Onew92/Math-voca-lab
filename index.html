@@ -41,9 +41,15 @@
       </div>
 
       <div class="space-y-3 pt-2">
+        <!-- 단어 학습 버튼 복구 -->
+        <button onclick="startStudy()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow transition">
+          📖 <span id="btn-grade-label-study">Grade 6</span> 단어 학습 (플래시카드)
+        </button>
+
         <button onclick="startLevelTest()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow transition">
           🎯 <span id="btn-grade-label-level">Grade 6</span> 레벨 테스트 시작
         </button>
+
         <div class="grid grid-cols-2 gap-3">
           <button onclick="startExam(10)" class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow transition">
             📝 <span id="btn-grade-label-10">Grade 6</span> 10문제
@@ -52,6 +58,7 @@
             📚 <span id="btn-grade-label-30">Grade 6</span> 전체/30문제
           </button>
         </div>
+
         <button onclick="startReview()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold shadow transition">
           🔁 오답 복습하기 (<span id="wrong-count">0</span>개)
         </button>
@@ -61,6 +68,36 @@
         ※ 선택한 학년의 단어만 출제됩니다. (미국 원어민 발음 자동 지원)
       </p>
     </main>
+
+    <!-- Study Screen (Flashcard) -->
+    <section id="study-screen" class="hidden p-6 space-y-5">
+      <div class="flex items-center justify-between text-sm font-semibold text-slate-500">
+        <button onclick="showMenu()" class="text-indigo-600 hover:underline">← 메뉴로</button>
+        <span id="study-title" class="text-slate-700 font-bold">Grade 6 단어 학습</span>
+        <span id="study-progress">1 / 10</span>
+      </div>
+
+      <div class="bg-slate-50 border-2 border-emerald-200 rounded-2xl p-8 text-center space-y-4 min-h-[240px] flex flex-col justify-center cursor-pointer transition hover:bg-emerald-50/40" onclick="toggleStudyMeaning()">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-600" id="study-badge">Grade 6</p>
+        <h2 id="study-term" class="text-3xl sm:text-4xl font-extrabold text-slate-900"></h2>
+        <div id="study-answer" class="hidden space-y-2 pt-3 border-t border-slate-200">
+          <p id="study-meaning" class="text-2xl font-bold text-indigo-700"></p>
+          <p id="study-def" class="text-sm text-slate-600"></p>
+        </div>
+        <p id="study-hint" class="text-xs text-slate-400 pt-2">카드를 눌러 뜻과 정의 확인하기</p>
+      </div>
+
+      <div class="flex justify-center">
+        <button onclick="speakStudyWord()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-sm font-bold transition">
+          🔊 미국 발음 듣기
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="prevStudyWord()" class="py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold transition">← 이전 단어</button>
+        <button onclick="nextStudyWord()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">다음 단어 →</button>
+      </div>
+    </section>
 
     <!-- Quiz Screen -->
     <section id="quiz-screen" class="hidden p-6 space-y-5">
@@ -219,6 +256,10 @@
     let wrongBank = [];
     let answered = false;
 
+    // Study Mode State
+    let studyList = [];
+    let studyIndex = 0;
+
     // ===== Cross-Device US-English TTS =====
     let cachedVoices = [];
     function loadVoices() {
@@ -265,6 +306,12 @@
       }
     }
 
+    function speakStudyWord() {
+      if (studyList[studyIndex]) {
+        speakWord(studyList[studyIndex].term);
+      }
+    }
+
     // ===== Initialization =====
     function initGradeButtons() {
       const container = document.getElementById("grade-buttons");
@@ -288,6 +335,7 @@
     }
 
     function updateGradeLabels() {
+      document.getElementById("btn-grade-label-study").textContent = `Grade ${currentGrade}`;
       document.getElementById("btn-grade-label-level").textContent = `Grade ${currentGrade}`;
       document.getElementById("btn-grade-label-10").textContent = `Grade ${currentGrade}`;
       document.getElementById("btn-grade-label-30").textContent = `Grade ${currentGrade}`;
@@ -319,6 +367,60 @@
 
     function shuffle(arr) {
       return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    // ===== Study Mode Functions =====
+    function startStudy() {
+      studyList = vocabData.filter(item => item.grade === currentGrade);
+      if (studyList.length === 0) {
+        alert(`Grade ${currentGrade} 단어가 없습니다.`);
+        return;
+      }
+      studyIndex = 0;
+      document.getElementById("study-title").textContent = `Grade ${currentGrade} 단어 학습`;
+      document.getElementById("menu-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("study-screen").classList.remove("hidden");
+      renderStudyCard();
+    }
+
+    function renderStudyCard() {
+      const item = studyList[studyIndex];
+      document.getElementById("study-progress").textContent = `${studyIndex + 1} / ${studyList.length}`;
+      document.getElementById("study-badge").textContent = `Grade ${item.grade}`;
+      document.getElementById("study-term").textContent = item.term;
+      document.getElementById("study-meaning").textContent = item.meaning;
+      document.getElementById("study-def").textContent = item.def;
+
+      // Reset card flip state
+      document.getElementById("study-answer").classList.add("hidden");
+      document.getElementById("study-hint").classList.remove("hidden");
+      speakWord(item.term);
+    }
+
+    function toggleStudyMeaning() {
+      const answerEl = document.getElementById("study-answer");
+      const hintEl = document.getElementById("study-hint");
+      if (answerEl.classList.contains("hidden")) {
+        answerEl.classList.remove("hidden");
+        hintEl.classList.add("hidden");
+      } else {
+        answerEl.classList.add("hidden");
+        hintEl.classList.remove("hidden");
+      }
+    }
+
+    function prevStudyWord() {
+      if (studyList.length === 0) return;
+      studyIndex = (studyIndex - 1 + studyList.length) % studyList.length;
+      renderStudyCard();
+    }
+
+    function nextStudyWord() {
+      if (studyList.length === 0) return;
+      studyIndex = (studyIndex + 1) % studyList.length;
+      renderStudyCard();
     }
 
     // ===== Quiz Start Functions (Grade-Filtered) =====
@@ -357,12 +459,14 @@
       score = 0;
       document.getElementById("quiz-title").textContent = title;
       document.getElementById("menu-screen").classList.add("hidden");
+      document.getElementById("study-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.remove("hidden");
       loadQuestion();
     }
 
     function showMenu() {
+      document.getElementById("study-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("menu-screen").classList.remove("hidden");
