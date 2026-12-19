@@ -25,6 +25,14 @@
     .btn-primary:active:not(:disabled) {
       transform: scale(0.98);
     }
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn-active {
+      background-color: #4f63d2;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 99, 210, 0.3);
+    }
     .choice-btn {
       transition: all 0.15s ease;
     }
@@ -61,141 +69,236 @@
         <span>•</span>
         <span>345+ MATH TERMS</span>
         <span>•</span>
-        <span>객관식 &amp; 주관식</span>
+        <span>CONCEPTS &amp; QUIZ</span>
       </div>
       <div class="flex items-center justify-center gap-3">
         <img src="logo.png" alt="Math Vocab Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover shadow-sm" onerror="this.style.display='none'" />
         <h1 class="text-3xl sm:text-4xl font-extrabold text-[#3b4db3] tracking-tight">Math Vocab</h1>
       </div>
-      <p class="text-sm sm:text-base text-slate-500 mt-1.5">6~12학년 확장 수학 어휘, 객관식·주관식·혼합 문제, 레벨 &amp; XP, 연속 학습일 스트릭, 캐릭터 꾸미기, 발음 듣기(TTS), 통합 검색</p>
+      <p class="text-sm sm:text-base text-slate-500 mt-1.5">단어 외우기 · 문제 풀기 · 수학 개념 설명 · 캐릭터 꾸미기 상점</p>
     </header>
 
-    <!-- Level & XP + Daily Study Streak Header Cards -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <section id="xp-banner" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-3"></section>
-      <section id="streak-banner" class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"></section>
-    </div>
-
-    <!-- Character & Dress-up Card -->
-    <section id="character-card" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
-      <div id="char-stage" class="relative w-24 h-24 rounded-2xl bg-indigo-50 flex items-center justify-center border-2 border-indigo-100 shrink-0 transition-all">
-        <img id="char-img" src="char1.png" alt="Character" class="w-16 h-16 object-contain hidden" onerror="this.classList.add('hidden'); document.getElementById('char-emoji').classList.remove('hidden');" onload="this.classList.remove('hidden'); document.getElementById('char-emoji').classList.add('hidden');" />
-        <span id="char-emoji" class="text-5xl select-none">🥚</span>
-        <span id="char-hat" class="absolute -top-2 text-2xl select-none pointer-events-none"></span>
-        <span id="char-glasses" class="absolute top-7 text-xl select-none pointer-events-none"></span>
-        <span id="char-badge" class="absolute -bottom-1 -right-1 text-lg select-none pointer-events-none"></span>
-      </div>
-      <div class="flex-1 text-center sm:text-left space-y-1">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-          <span id="char-name" class="text-lg font-extrabold text-slate-800">Lv.1 수학 알</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">🪙 <span id="coin-display">0</span> 코인</span>
-        </div>
-        <p id="char-bubble" class="text-sm text-slate-600 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-1.5 inline-block">
-          첫 문제를 풀면 부화할 수 있어요!
-        </p>
-      </div>
-      <button onclick="openShop()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer shrink-0">
-        🛍️ 꾸미기 상점
-      </button>
-    </section>
-
-    <!-- Controls -->
-    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
-        <div class="flex flex-col gap-1.5">
-          <label for="grade" class="text-xs font-bold text-slate-500 uppercase tracking-wide">학년 선택 (Grade)</label>
-          <select id="grade" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400">
-            <option value="6">Grade 6 (75단어)</option>
-            <option value="7">Grade 7 (75단어)</option>
-            <option value="8">Grade 8 (75단어)</option>
-            <option value="9">Grade 9 (30단어)</option>
-            <option value="10">Grade 10 (30단어)</option>
-            <option value="11">Grade 11 (30단어)</option>
-            <option value="12">Grade 12 (30단어)</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="difficulty" class="text-xs font-bold text-slate-500 uppercase tracking-wide">난이도 선택 (Difficulty)</label>
-          <select id="difficulty" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400">
-            <option value="all">전체 (All)</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="question-type" class="text-xs font-bold text-slate-500 uppercase tracking-wide">문제 유형 (Question Type)</label>
-          <select id="question-type" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400">
-            <option value="mc">객관식 (4지선다)</option>
-            <option value="sa">주관식 (직접 입력 +5 XP)</option>
-            <option value="mixed">혼합 (객관식 + 주관식)</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="quiz-direction" class="text-xs font-bold text-slate-500 uppercase tracking-wide">출제 방향 (Direction)</label>
-          <select id="quiz-direction" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400">
-            <option value="ko-en">한→영 (뜻 보고 영어 맞추기)</option>
-            <option value="en-ko">영→한 (영어 보고 뜻 맞추기)</option>
-            <option value="mixed">혼합 (랜덤 출제)</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">실전 타이머 (Exam Timer)</label>
-          <label for="timer-toggle" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-indigo-50/50 transition select-none">
-            <input type="checkbox" id="timer-toggle" class="w-4 h-4 accent-[#4f63d2] rounded cursor-pointer" onchange="updateMenuHint()">
-            <span class="text-xs sm:text-sm font-medium text-slate-700">타이머 (20:10분/50:25분)</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
-        <div class="relative flex-1">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
-          <input
-            type="text"
-            id="search-input"
-            oninput="handleSearch(this.value)"
-            placeholder="단어 검색 (영어 단어, 한글 뜻, 설명으로 Grade 6~12 전체 345단어 검색)..."
-            class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400"
-          >
-          <button
-            id="search-clear"
-            onclick="clearSearch()"
-            title="검색어 지우기"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center cursor-pointer"
-          >×</button>
-        </div>
-        <div id="menu-hint" class="text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 px-4 py-2.5 rounded-xl border border-indigo-100 whitespace-nowrap text-center"></div>
-      </div>
-    </section>
-
-    <!-- Action Menu -->
-    <nav class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-      <div class="flex flex-wrap gap-2.5 justify-center sm:justify-start">
-        <button onclick="startStudy()" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">단어 학습</button>
-        <button onclick="startLevelTest()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">레벨 테스트 (15문제)</button>
-        <button onclick="startReview()" id="review-btn" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">오답 복습 (0)</button>
-        <button onclick="startExam(20)" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">20문제 시험</button>
-        <button onclick="startExam(50)" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">50문제 시험</button>
-        <button onclick="showStats()" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">학습 기록</button>
-      </div>
+    <!-- Main Navigation Tabs -->
+    <nav class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200/80 flex flex-wrap gap-1.5 justify-center">
+      <button id="tab-home" onclick="switchTab('home')" class="tab-btn tab-btn-active flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">🏠 홈</button>
+      <button id="tab-vocab" onclick="switchTab('vocab')" class="tab-btn flex-1 min-w-[95px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">📖 단어 외우기</button>
+      <button id="tab-quiz" onclick="switchTab('quiz')" class="tab-btn flex-1 min-w-[95px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">✏️ 문제 풀기</button>
+      <button id="tab-concepts" onclick="switchTab('concepts')" class="tab-btn flex-1 min-w-[95px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">📘 수학 개념</button>
+      <button id="tab-shop" onclick="switchTab('shop')" class="tab-btn flex-1 min-w-[100px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-amber-700 hover:bg-amber-50 cursor-pointer">🛍️ 캐릭터·상점</button>
     </nav>
 
-    <!-- Dynamic Content Area -->
-    <main id="content" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 fade-in">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">Welcome to Math Vocab!</h2>
-      <p class="text-slate-600 mb-4">Grade 6~12 학년, 난이도, 문제 유형(객관식/주관식/혼합), 출제 방향을 선택하거나 검색창에 단어를 입력해 바로 학습을 시작하세요.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600 bg-slate-50 rounded-xl p-4 border border-slate-200/60">
-        <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>연속 학습일(Streak)</b>: 퀴즈/시험 완료 또는 단어 학습 체크로 매일 🔥 스트릭을 이어가세요.</span></div>
-        <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>객관식 &amp; 주관식</b>: 주관식 정답 시 <b>+5 XP 보너스</b>가 추가되며 글자 수 힌트도 제공합니다.</span></div>
-        <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>캐릭터 &amp; 꾸미기 상점</b>: 학습할 때마다 쌓이는 코인으로 모자·안경·배경을 구매해 꾸며보세요.</span></div>
-        <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>통합 단어 검색</b>: 상단 검색창에서 Grade 6~12 전체 345개 단어를 실시간으로 찾을 수 있습니다.</span></div>
+    <!-- TAB 1: HOME -->
+    <div id="view-home" class="space-y-5 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <section id="xp-banner" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-3"></section>
+        <section id="streak-banner" class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"></section>
       </div>
-    </main>
+
+      <!-- Compact Character Summary Card -->
+      <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
+        <div id="char-stage" class="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border-2 shrink-0 transition-all">
+          <span id="char-emoji" class="text-5xl select-none leading-none">🦊</span>
+        </div>
+        <div class="flex-1 text-center sm:text-left space-y-1.5">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span id="char-name" class="text-lg font-extrabold text-slate-800">Lv.1 여우</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">🪙 <span id="coin-display">0</span> 코인</span>
+          </div>
+          <div id="char-equipped-chips" class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 min-h-[24px]"></div>
+          <p class="text-xs sm:text-sm text-slate-600">오늘도 단어 외우기·문제 풀기로 XP와 코인을 모아보세요!</p>
+        </div>
+        <button onclick="switchTab('shop')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer shrink-0">
+          🛍️ 상점 가기
+        </button>
+      </section>
+
+      <!-- Quick Start Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button onclick="switchTab('vocab')" class="text-left bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-indigo-400 hover:shadow-md transition cursor-pointer space-y-1.5">
+          <div class="text-3xl">📖</div>
+          <h3 class="text-lg font-extrabold text-slate-800">단어 외우기</h3>
+          <p class="text-xs text-slate-500">플래시카드 학습 · 발음 듣기 · 345단어 검색</p>
+        </button>
+        <button onclick="switchTab('quiz')" class="text-left bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-400 hover:shadow-md transition cursor-pointer space-y-1.5">
+          <div class="text-3xl">✏️</div>
+          <h3 class="text-lg font-extrabold text-slate-800">문제 풀기</h3>
+          <p class="text-xs text-slate-500">레벨 테스트 · 20/50문제 시험 · 오답 복습</p>
+        </button>
+        <button onclick="switchTab('concepts')" class="text-left bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-violet-400 hover:shadow-md transition cursor-pointer space-y-1.5">
+          <div class="text-3xl">📘</div>
+          <h3 class="text-lg font-extrabold text-slate-800">수학 개념</h3>
+          <p class="text-xs text-slate-500">Grade 6~12 핵심 개념 · 공식 · 예제 정리</p>
+        </button>
+      </div>
+
+      <!-- Recent History -->
+      <section id="home-stats" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3"></section>
+    </div>
+
+    <!-- TAB 2: VOCAB STUDY -->
+    <div id="view-vocab" class="hidden space-y-5 fade-in">
+      <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end">
+          <div class="flex flex-col gap-1.5">
+            <label for="vocab-grade" class="text-xs font-bold text-slate-500 uppercase tracking-wide">학년 선택 (Grade)</label>
+            <select id="vocab-grade" onchange="syncGrade(this.value); renderVocabControlsHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="6">Grade 6 (75단어)</option>
+              <option value="7">Grade 7 (75단어)</option>
+              <option value="8">Grade 8 (75단어)</option>
+              <option value="9">Grade 9 (30단어)</option>
+              <option value="10">Grade 10 (30단어)</option>
+              <option value="11">Grade 11 (30단어)</option>
+              <option value="12">Grade 12 (30단어)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="vocab-diff" class="text-xs font-bold text-slate-500 uppercase tracking-wide">난이도 선택 (Difficulty)</label>
+            <select id="vocab-diff" onchange="renderVocabControlsHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="all">전체 (All)</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <button onclick="startStudy()" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm cursor-pointer">
+            📖 플래시카드 시작하기
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="단어 검색 (영어, 한글 뜻, 설명으로 Grade 6~12 전체 345단어 검색)..." class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            <button id="search-clear" onclick="clearSearch()" title="검색어 지우기" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center cursor-pointer">×</button>
+          </div>
+          <div id="vocab-hint" class="text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 px-4 py-2.5 rounded-xl border border-indigo-100 whitespace-nowrap text-center"></div>
+        </div>
+      </section>
+
+      <main id="vocab-content" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 min-h-[260px]"></main>
+    </div>
+
+    <!-- TAB 3: QUIZ -->
+    <div id="view-quiz" class="hidden space-y-5 fade-in">
+      <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+          <div class="flex flex-col gap-1.5">
+            <label for="grade" class="text-xs font-bold text-slate-500 uppercase tracking-wide">학년 선택 (Grade)</label>
+            <select id="grade" onchange="syncGrade(this.value); updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="6">Grade 6 (75단어)</option>
+              <option value="7">Grade 7 (75단어)</option>
+              <option value="8">Grade 8 (75단어)</option>
+              <option value="9">Grade 9 (30단어)</option>
+              <option value="10">Grade 10 (30단어)</option>
+              <option value="11">Grade 11 (30단어)</option>
+              <option value="12">Grade 12 (30단어)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="difficulty" class="text-xs font-bold text-slate-500 uppercase tracking-wide">난이도 선택 (Difficulty)</label>
+            <select id="difficulty" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="all">전체 (All)</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="question-type" class="text-xs font-bold text-slate-500 uppercase tracking-wide">문제 유형 (Question Type)</label>
+            <select id="question-type" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="mc">객관식 (4지선다)</option>
+              <option value="sa">주관식 (직접 입력 +5 XP)</option>
+              <option value="mixed">혼합 (객관식 + 주관식)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="quiz-direction" class="text-xs font-bold text-slate-500 uppercase tracking-wide">출제 방향 (Direction)</label>
+            <select id="quiz-direction" onchange="updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="ko-en">한→영 (뜻 보고 영어 맞추기)</option>
+              <option value="en-ko">영→한 (영어 보고 뜻 맞추기)</option>
+              <option value="mixed">혼합 (랜덤 출제)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">실전 타이머</label>
+            <label for="timer-toggle" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:bg-indigo-50/50 transition select-none">
+              <input type="checkbox" id="timer-toggle" class="w-4 h-4 accent-[#4f63d2] rounded cursor-pointer" onchange="updateMenuHint()">
+              <span class="text-xs sm:text-sm font-medium text-slate-700">ON (10/25분)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 items-center justify-between pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startLevelTest()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">레벨 테스트 (15문제)</button>
+            <button onclick="startExam(20)" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">20문제 시험</button>
+            <button onclick="startExam(50)" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm cursor-pointer">50문제 시험</button>
+            <button onclick="startReview()" id="review-btn" class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer">오답 복습 (0)</button>
+          </div>
+          <div id="menu-hint" class="text-xs font-medium text-indigo-700 bg-indigo-50 px-3.5 py-2 rounded-xl border border-indigo-100"></div>
+        </div>
+      </section>
+
+      <main id="quiz-content" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 min-h-[260px]">
+        <div class="text-center py-10 space-y-2">
+          <div class="text-4xl">✏️</div>
+          <h2 class="text-xl font-bold text-slate-800">원하는 시험 모드를 선택하세요!</h2>
+          <p class="text-sm text-slate-500">위에서 학년·난이도·문제 유형을 고른 뒤 레벨 테스트, 20/50문제 시험, 오답 복습 버튼을 눌러주세요.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- TAB 4: MATH CONCEPTS -->
+    <div id="view-concepts" class="hidden space-y-5 fade-in">
+      <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-800">📘 학년별 핵심 수학 개념</h2>
+            <p class="text-xs sm:text-sm text-slate-500">학년을 선택하면 꼭 알아야 할 핵심 공식, 설명, 예제를 한눈에 볼 수 있어요.</p>
+          </div>
+        </div>
+        <div id="concept-grade-pills" class="flex flex-wrap gap-2 pt-1"></div>
+      </section>
+
+      <section id="concepts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+    </div>
+
+    <!-- TAB 5: CHARACTER & SHOP -->
+    <div id="view-shop" class="hidden space-y-5 fade-in">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-extrabold text-slate-800">🛍️ 캐릭터 &amp; 전용 꾸미기 상점</h2>
+        <span class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-sm font-extrabold">🪙 <span id="shop-coin-display">0</span> 코인</span>
+      </div>
+
+      <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+        <div class="flex flex-col sm:flex-row items-center gap-5">
+          <div id="shop-char-stage" class="w-28 h-28 rounded-3xl flex items-center justify-center border-4 shrink-0 transition-all">
+            <span id="shop-char-emoji" class="text-6xl select-none leading-none">🦊</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left space-y-2">
+            <h2 id="shop-char-name" class="text-2xl font-extrabold text-slate-800">여우</h2>
+            <p id="shop-char-desc" class="text-sm text-slate-500">날렵하게 문제를 푸는 수학 탐험가</p>
+            <div id="shop-equipped-chips" class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1"></div>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100">
+          <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-3">캐릭터 선택 (SELECT CHARACTER)</p>
+          <div id="character-selector" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-slate-800">🛍️ <span id="shop-items-title">여우</span> 전용 꾸미기 상점</h3>
+          <span class="text-xs font-semibold text-slate-500">아이템은 배지·테두리·배경 스타일로 깔끔하게 적용됩니다</span>
+        </div>
+        <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+    </div>
 
   </div>
 
@@ -574,66 +677,120 @@
       ]
     };
 
-    // ===== Cross-Device US-English TTS =====
-    let cachedVoices = [];
-    function loadVoices() {
-      if ("speechSynthesis" in window) {
-        cachedVoices = window.speechSynthesis.getVoices();
-      }
-    }
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
+    // ===== Math Concepts Data (Grade 6 ~ 12) =====
+    const CONCEPTS = {
+      6: [
+        { title: "분수의 나눗셈 (Dividing Fractions)", formula: "(a/b) ÷ (c/d) = (a/b) × (d/c)", desc: "나누는 분수의 역수(분자·분모를 바꾼 수)를 곱해서 계산합니다.", example: "(2/3) ÷ (4/5) = (2/3) × (5/4) = 10/12 = 5/6" },
+        { title: "비와 단위율 (Ratio & Unit Rate)", formula: "Unit Rate = 전체 양 ÷ 기준 양 (분모 1)", desc: "두 양을 비교하는 비에서 분모를 1로 만들면 단위율(1개당 가격, 시속 등)이 됩니다.", example: "120km를 2시간에 이동 → 120 ÷ 2 = 60 km/h" },
+        { title: "최대공약수 & 최소공배수 (GCF & LCM)", formula: "소인수분해 활용", desc: "GCF는 공통으로 나누는 가장 큰 수, LCM은 공통 배수 중 가장 작은 수입니다.", example: "12와 18의 GCF = 6, LCM = 36" },
+        { title: "넓이와 부피 (Area & Volume)", formula: "삼각형 = ½bh, 직육면체 부피 = lwh", desc: "평면도형은 넓이(제곱단위), 입체도형은 부피(세제곱단위)를 구합니다.", example: "밑변 6, 높이 4인 삼각형 넓이 = ½ × 6 × 4 = 12" }
+      ],
+      7: [
+        { title: "비례식과 비례상수 (Proportionality)", formula: "y = kx  (k = y/x)", desc: "두 변수 y/x의 비율이 항상 일정한 수 k로 유지되면 정비례 관계입니다.", example: "사과 1개에 500원 → y = 500x (k = 500)" },
+        { title: "분배법칙 (Distributive Property)", formula: "a(b + c) = ab + ac", desc: "괄호 밖의 수를 괄호 안의 모든 항에 각각 곱해서 괄호를 풉니다.", example: "3(x + 4) = 3x + 12" },
+        { title: "원의 둘레와 넓이 (Circumference & Area)", formula: "C = 2πr,  A = πr²", desc: "원주율 π ≈ 3.14이며, r은 반지름, d(=2r)는 지름입니다.", example: "r = 5일 때 C = 10π, A = 25π" },
+        { title: "여각과 보각 (Angle Relationships)", formula: "여각: 합 90° / 보각: 합 180°", desc: "두 각을 더해서 직각(90°)이면 여각, 평각(180°)이면 보각입니다.", example: "35°의 여각 = 55°, 보각 = 145°" }
+      ],
+      8: [
+        { title: "기울기-절편형 (Slope-Intercept Form)", formula: "y = mx + b", desc: "m은 직선의 기울기(y증가량/x증가량), b는 y절편(x=0일 때 y값)입니다.", example: "y = 2x - 3 → 기울기 2, y절편 -3" },
+        { title: "피타고라스 정리 (Pythagorean Theorem)", formula: "a² + b² = c²", desc: "직각삼각형에서 직각을 낀 두 변의 제곱의 합은 빗변(c)의 제곱과 같습니다.", example: "a = 3, b = 4 → c = √(9 + 16) = 5" },
+        { title: "지수 법칙 (Exponent Rules)", formula: "aᵐ·aⁿ = aᵐ⁺ⁿ,  (aᵐ)ⁿ = aᵐⁿ,  a⁰ = 1", desc: "밑이 같을 때 곱셈은 지수끼리 더하고, 나눗셈은 빼며, 음수 지수는 역수가 됩니다.", example: "2³ × 2⁴ = 2⁷,  x⁻² = 1/x²" },
+        { title: "과학적 표기법 (Scientific Notation)", formula: "a × 10ⁿ  (1 ≤ a < 10)", desc: "아주 크거나 작은 수를 1 이상 10 미만의 수와 10의 거듭제곱으로 표현합니다.", example: "45,000 = 4.5 × 10⁴" }
+      ],
+      9: [
+        { title: "근의 공식 & 판별식 (Quadratic Formula)", formula: "x = (-b ± √(b²-4ac)) / 2a", desc: "판별식 D = b² - 4ac가 양수면 실근 2개, 0이면 중근 1개, 음수면 실근이 없습니다.", example: "x² - 5x + 6 = 0 → D = 1 > 0 (실근 x = 2, 3)" },
+        { title: "이차함수 꼭짓점형 (Vertex Form)", formula: "y = a(x - h)² + k", desc: "포물선의 꼭짓점은 (h, k), 대칭축은 x = h이며 a > 0이면 아래로 볼록합니다.", example: "y = (x - 2)² + 3 → 꼭짓점 (2, 3)" },
+        { title: "등차수열 & 등비수열 (Sequences)", formula: "등차: aₙ = a₁ + (n-1)d / 등비: aₙ = a₁·rⁿ⁻¹", desc: "등차수열은 일정한 수(d)를 더하고, 등비수열은 일정한 수(r)를 곱해 나갑니다.", example: "2, 5, 8, 11... (d = 3)" }
+      ],
+      10: [
+        { title: "삼각비 (Trigonometric Ratios)", formula: "sin = O/H,  cos = A/H,  tan = O/A", desc: "직각삼각형에서 빗변(H), 대변(O), 이웃변(A)의 길이 비율을 뜻합니다 (SOH-CAH-TOA).", example: "3-4-5 직각삼각형에서 sin = 3/5, cos = 4/5" },
+        { title: "거리 공식 & 중점 공식 (Distance & Midpoint)", formula: "d = √((x₂-x₁)²+(y₂-y₁)²),  M = ((x₁+x₂)/2, (y₁+y₂)/2)", desc: "좌표평면 위 두 점 사이의 길이와 한가운데 좌표를 구하는 기본 공식입니다.", example: "(0, 0)과 (6, 8) → 거리 10, 중점 (3, 4)" },
+        { title: "호의 길이와 부채꼴 넓이 (Arc & Sector)", formula: "l = rθ,  A = ½r²θ  (θ는 라디안)", desc: "각도를 라디안(π = 180°)으로 바꾸면 호와 부채꼴을 간단히 구할 수 있습니다.", example: "r = 4, θ = π/2 → l = 2π, A = 4π" }
+      ],
+      11: [
+        { title: "로그의 성질 (Logarithms)", formula: "logₐ(xy) = logₐx + logₐy,  logₐ(xⁿ) = n·logₐx", desc: "로그는 지수함수의 역연산이며 곱을 합으로, 거듭제곱을 실수배로 바꿉니다.", example: "log₂(8) = 3  (2³ = 8)" },
+        { title: "복소수 (Complex Numbers)", formula: "z = a + bi,  i² = -1", desc: "실수부와 허수부로 이루어지며, 켤레복소수(a - bi)를 곱하면 항상 실수가 됩니다.", example: "(2 + i)(2 - i) = 4 - i² = 5" },
+        { title: "순열과 조합 (Permutation & Combination)", formula: "ₙPᵣ = n!/(n-r)!,  ₙCᵣ = n!/(r!(n-r)!)", desc: "순서가 중요하면 순열(P), 순서가 상관없으면 조합(C)을 사용합니다.", example: "5명 중 2명 대표 뽑기 = ₅C₂ = 10" }
+      ],
+      12: [
+        { title: "미분 기본 법칙 (Differentiation Rules)", formula: "d/dx(xⁿ) = n·xⁿ⁻¹,  [f(g(x))]' = f'(g(x))·g'(x)", desc: "도함수는 순간 변화율(접선의 기울기)이며 합성함수는 연쇄법칙(겉미분×속미분)을 씁니다.", example: "d/dx(3x⁴) = 12x³" },
+        { title: "정적분과 미적분학 기본 정리 (FTC)", formula: "∫ₐᵇ f(x)dx = F(b) - F(a)", desc: "적분은 곡선 아래 넓이와 누적량을 구하는 연산이며 미분의 역연산입니다.", example: "∫₀² x dx = [½x²]₀² = 2" },
+        { title: "정규분포와 Z점수 (Normal Distribution)", formula: "Z = (x - μ) / σ", desc: "자료가 평균(μ)에서 표준편차(σ)의 몇 배 떨어져 있는지 표준화해 비교합니다.", example: "μ = 70, σ = 10일 때 85점 → Z = +1.5" }
+      ]
+    };
 
+    // ===== Characters & Dedicated Items =====
+    const CHARACTERS = [
+      {
+        id: "fox", name: "여우", emoji: "🦊", desc: "날렵하게 문제를 푸는 수학 탐험가", defaultBg: "bg-orange-50 border-orange-200",
+        items: [
+          { id: "fox_ribbon", slot: "acc", icon: "🎀", name: "꼬리 리본", price: 180 },
+          { id: "fox_scarf", slot: "acc", icon: "🧣", name: "탐험가 스카프", price: 320 },
+          { id: "fox_crown", slot: "acc", icon: "👑", name: "여우 황금 왕관", price: 750 },
+          { id: "fox_bg_forest", slot: "bg", icon: "🌲", name: "단풍 숲 배경", value: "bg-amber-100 border-amber-400", price: 250 },
+          { id: "fox_bg_sunset", slot: "bg", icon: "🌅", name: "노을 배경", value: "bg-orange-100 border-orange-400", price: 450 },
+          { id: "fox_title_ace", slot: "title", icon: "✨", name: "칭호: 번개 계산가", price: 600 }
+        ]
+      },
+      {
+        id: "cat", name: "고양이", emoji: "🐱", desc: "차분하게 핵심 개념을 꿰뚫는 고양이", defaultBg: "bg-pink-50 border-pink-200",
+        items: [
+          { id: "cat_bell", slot: "acc", icon: "🔔", name: "방울 목걸이", price: 160 },
+          { id: "cat_fish", slot: "acc", icon: "🐟", name: "생선 쿠션", price: 300 },
+          { id: "cat_gem", slot: "acc", icon: "💎", name: "다이아 초커", price: 800 },
+          { id: "cat_bg_sakura", slot: "bg", icon: "🌸", name: "벚꽃 배경", value: "bg-pink-100 border-pink-400", price: 260 },
+          { id: "cat_bg_night", slot: "bg", icon: "🌙", name: "별밤 배경", value: "bg-indigo-100 border-indigo-400", price: 480 },
+          { id: "cat_title_genius", slot: "title", icon: "🐾", name: "칭호: 야옹이 천재", price: 650 }
+        ]
+      },
+      {
+        id: "owl", name: "부엉이", emoji: "🦉", desc: "깊은 논리로 증명을 완성하는 현자", defaultBg: "bg-indigo-50 border-indigo-200",
+        items: [
+          { id: "owl_glasses", slot: "acc", icon: "👓", name: "둥근 지식 안경", price: 200 },
+          { id: "owl_grad", slot: "acc", icon: "🎓", name: "박사 학사모", price: 420 },
+          { id: "owl_scroll", slot: "acc", icon: "📜", name: "황금 공식 두루마리", price: 900 },
+          { id: "owl_bg_library", slot: "bg", icon: "📚", name: "고대 도서관 배경", value: "bg-slate-200 border-slate-400", price: 280 },
+          { id: "owl_bg_aurora", slot: "bg", icon: "🌌", name: "오로라 배경", value: "bg-violet-100 border-violet-400", price: 520 },
+          { id: "owl_title_sage", slot: "title", icon: "🔮", name: "칭호: 논리의 현자", price: 700 }
+        ]
+      },
+      {
+        id: "lion", name: "사자", emoji: "🦁", desc: "어려운 고난도 문제도 돌파하는 리더", defaultBg: "bg-amber-50 border-amber-200",
+        items: [
+          { id: "lion_medal", slot: "acc", icon: "🏅", name: "황금 메달", price: 220 },
+          { id: "lion_shield", slot: "acc", icon: "🛡️", name: "챔피언 방패", price: 480 },
+          { id: "lion_trophy", slot: "acc", icon: "🏆", name: "마스터 트로피", price: 1100 },
+          { id: "lion_bg_savanna", slot: "bg", icon: "☀️", name: "황금 사바나 배경", value: "bg-yellow-100 border-yellow-500", price: 300 },
+          { id: "lion_bg_royal", slot: "bg", icon: "⚜️", name: "로열 골드 배경", value: "bg-amber-200 border-amber-500", price: 600 },
+          { id: "lion_title_king", slot: "title", icon: "🔥", name: "칭호: 수학의 왕", price: 1200 }
+        ]
+      }
+    ];
+
+    // ===== TTS =====
+    let cachedVoices = [];
+    function loadVoices() { if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices(); }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
     function speakWord(text) {
       if (!("speechSynthesis" in window) || !text) return;
       try {
         const synth = window.speechSynthesis;
-        if (synth.speaking || synth.pending) {
-          synth.cancel();
-        }
+        if (synth.speaking || synth.pending) synth.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = 0.9;
-        utter.volume = 1;
-
+        utter.lang = "en-US"; utter.rate = 0.9; utter.volume = 1;
         const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
-        const usVoice =
-          voices.find(v => /Samantha|Ava|Alex|Aaron|Allison|Google US English/i.test(v.name)) ||
-          voices.find(v => v.lang === "en-US" || v.lang === "en_US") ||
-          voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-
+        const usVoice = voices.find(v => /Samantha|Ava|Alex|Aaron|Allison|Google US English/i.test(v.name)) || voices.find(v => v.lang === "en-US" || v.lang === "en_US") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
         if (usVoice) utter.voice = usVoice;
-
-        setTimeout(() => {
-          synth.speak(utter);
-        }, 50);
+        setTimeout(() => synth.speak(utter), 50);
       } catch (err) {}
     }
 
-    // ===== State & LocalStorage Persistence =====
+    // ===== State =====
     const STORAGE_KEYS = {
-      xp: "mv_xp",
-      coins: "mv_coins",
-      streak: "mv_streak",
-      lastStudy: "mv_last_study",
-      wrong: "mv_wrong_words",
-      history: "mv_history",
-      owned: "mv_owned_items",
-      equipped: "mv_equipped_items"
+      xp: "mv_xp", coins: "mv_coins", streak: "mv_streak", lastStudy: "mv_last_study",
+      wrong: "mv_wrong_words", history: "mv_history", charId: "mv_selected_char",
+      owned: "mv_owned_items_v2", equippedByChar: "mv_equipped_by_char_v2"
     };
-
-    const SHOP_ITEMS = [
-      { id: "hat_grad", slot: "hat", icon: "🎓", name: "학사모", price: 30 },
-      { id: "hat_crown", slot: "hat", icon: "👑", name: "왕관", price: 80 },
-      { id: "glasses_cool", slot: "glasses", icon: "🕶️", name: "선글라스", price: 40 },
-      { id: "glasses_nerd", slot: "glasses", icon: "🤓", name: "수학 안경", price: 25 },
-      { id: "badge_star", slot: "badge", icon: "⭐", name: "골드 스타", price: 35 },
-      { id: "badge_fire", slot: "badge", icon: "🔥", name: "열정 불꽃", price: 50 },
-      { id: "bg_sky", slot: "bg", icon: "🩵", name: "하늘 배경", value: "bg-sky-100", price: 20 },
-      { id: "bg_gold", slot: "bg", icon: "💛", name: "골드 배경", value: "bg-amber-100", price: 60 }
-    ];
 
     let state = {
       xp: Number(localStorage.getItem(STORAGE_KEYS.xp) || 0),
@@ -642,13 +799,15 @@
       lastStudy: localStorage.getItem(STORAGE_KEYS.lastStudy) || "",
       wrongWords: JSON.parse(localStorage.getItem(STORAGE_KEYS.wrong) || "[]"),
       history: JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"),
+      selectedChar: localStorage.getItem(STORAGE_KEYS.charId) || "fox",
       ownedItems: JSON.parse(localStorage.getItem(STORAGE_KEYS.owned) || "[]"),
-      equipped: JSON.parse(localStorage.getItem(STORAGE_KEYS.equipped) || '{"hat":"","glasses":"","badge":"","bg":"bg-indigo-50"}')
+      equippedByChar: JSON.parse(localStorage.getItem(STORAGE_KEYS.equippedByChar) || "{}")
     };
 
     let quizState = null;
     let timerInterval = null;
     let studyState = { list: [], index: 0, flipped: false };
+    let activeConceptGrade = 6;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEYS.xp, String(state.xp));
@@ -657,299 +816,222 @@
       localStorage.setItem(STORAGE_KEYS.lastStudy, state.lastStudy);
       localStorage.setItem(STORAGE_KEYS.wrong, JSON.stringify(state.wrongWords));
       localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history));
+      localStorage.setItem(STORAGE_KEYS.charId, state.selectedChar);
       localStorage.setItem(STORAGE_KEYS.owned, JSON.stringify(state.ownedItems));
-      localStorage.setItem(STORAGE_KEYS.equipped, JSON.stringify(state.equipped));
+      localStorage.setItem(STORAGE_KEYS.equippedByChar, JSON.stringify(state.equippedByChar));
     }
 
+    function getCurrentChar() { return CHARACTERS.find(c => c.id === state.selectedChar) || CHARACTERS[0]; }
+    function getEquippedFor(charId) {
+      if (!state.equippedByChar[charId]) state.equippedByChar[charId] = { acc: "", bg: "", title: "" };
+      return state.equippedByChar[charId];
+    }
     function getTodayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
-
     function recordStudyActivity() {
       const today = getTodayStr();
       if (state.lastStudy === today) return;
       if (state.lastStudy) {
-        const last = new Date(state.lastStudy + "T00:00:00");
-        const now = new Date(today + "T00:00:00");
-        const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
-        if (diffDays === 1) state.streak += 1;
-        else state.streak = 1;
-      } else {
-        state.streak = 1;
-      }
+        const diffDays = Math.round((new Date(today + "T00:00:00") - new Date(state.lastStudy + "T00:00:00")) / 86400000);
+        state.streak = diffDays === 1 ? state.streak + 1 : 1;
+      } else state.streak = 1;
       state.lastStudy = today;
       saveState();
       renderStreakBanner();
     }
-
     function addXp(amount) {
-      state.xp += amount;
-      state.coins += amount;
-      saveState();
-      renderXpBanner();
-      renderCharacter();
+      state.xp += amount; state.coins += amount;
+      saveState(); renderXpBanner(); renderCharacterSummary();
     }
-
-    // ===== Helpers =====
-    function getSelectedGrade() {
-      return Number(document.getElementById("grade").value);
-    }
-
-    function getSelectedDiff() {
-      return document.getElementById("difficulty").value;
-    }
-
     function getFilteredPool(grade, diff) {
-      const raw = vocabulary[grade] || [];
-      const mapped = raw.map(w => ({
-        grade,
-        word: w[0],
-        meaning: w[1],
-        diff: w[2],
-        desc: w[3]
-      }));
-      if (diff === "all") return mapped;
-      return mapped.filter(item => item.diff === diff);
+      const mapped = (vocabulary[grade] || []).map(w => ({ grade, word: w[0], meaning: w[1], diff: w[2], desc: w[3] }));
+      return diff === "all" ? mapped : mapped.filter(i => i.diff === diff);
+    }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function clearQuizTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+    // ===== Tab Navigation =====
+    function switchTab(tab) {
+      clearQuizTimer();
+      const tabs = ["home", "vocab", "quiz", "concepts", "shop"];
+      tabs.forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.toggle("tab-btn-active", t === tab);
+      });
+      if (tab === "home") { renderXpBanner(); renderStreakBanner(); renderCharacterSummary(); renderHomeStats(); }
+      if (tab === "vocab") { renderVocabControlsHint(); if (!studyState.list.length) startStudy(); }
+      if (tab === "quiz") { updateMenuHint(); }
+      if (tab === "concepts") { renderConceptsPage(); }
+      if (tab === "shop") { renderShopPage(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
+    function syncGrade(val) {
+      document.getElementById("vocab-grade").value = val;
+      document.getElementById("grade").value = val;
     }
 
-    function clearQuizTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    // ===== Header Banners & Character =====
+    // ===== Home Views =====
     function renderXpBanner() {
       const level = Math.floor(state.xp / 100) + 1;
       const inLevel = state.xp % 100;
       document.getElementById("xp-banner").innerHTML = `
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">LEVEL &amp; XP</p>
-            <h3 class="text-xl font-extrabold text-slate-800">Lv. ${level} <span class="text-sm font-semibold text-indigo-600 ml-1">(${state.xp} XP)</span></h3>
-          </div>
+          <div><p class="text-xs font-bold text-slate-400 uppercase tracking-wide">LEVEL &amp; XP</p>
+          <h3 class="text-xl font-extrabold text-slate-800">Lv. ${level} <span class="text-sm font-semibold text-indigo-600 ml-1">(${state.xp} XP)</span></h3></div>
           <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">다음 레벨까지 ${100 - inLevel} XP</span>
         </div>
-        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-          <div class="bg-[#4f63d2] h-full rounded-full transition-all duration-300" style="width:${inLevel}%"></div>
-        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden"><div class="bg-[#4f63d2] h-full rounded-full transition-all duration-300" style="width:${inLevel}%"></div></div>
       `;
     }
-
     function renderStreakBanner() {
       const doneToday = state.lastStudy === getTodayStr();
       document.getElementById("streak-banner").innerHTML = `
-        <div>
-          <p class="text-xs font-bold text-indigo-200 uppercase tracking-wide">DAILY STUDY STREAK</p>
-          <h3 class="text-2xl font-extrabold mt-0.5">🔥 ${state.streak}일 연속 학습 중</h3>
-          <p class="text-xs text-indigo-100 mt-1">${doneToday ? "오늘 학습 완료! 내일도 이어가 보세요." : "오늘 퀴즈나 단어 학습을 완료하면 스트릭이 올라갑니다."}</p>
-        </div>
-        <div class="shrink-0 bg-white/15 backdrop-blur-xs rounded-xl px-4 py-2 text-center">
-          <p class="text-[11px] font-semibold text-indigo-100">오늘 상태</p>
-          <p class="text-sm font-extrabold">${doneToday ? "✅ 완료" : "⏳ 진행 중"}</p>
-        </div>
+        <div><p class="text-xs font-bold text-indigo-200 uppercase tracking-wide">DAILY STUDY STREAK</p>
+        <h3 class="text-2xl font-extrabold mt-0.5">🔥 ${state.streak}일 연속 학습 중</h3>
+        <p class="text-xs text-indigo-100 mt-1">${doneToday ? "오늘 학습 완료! 내일도 이어가 보세요." : "오늘 퀴즈나 단어 학습을 완료하면 스트릭이 올라갑니다."}</p></div>
+        <div class="shrink-0 bg-white/15 backdrop-blur-xs rounded-xl px-4 py-2 text-center"><p class="text-[11px] font-semibold text-indigo-100">오늘 상태</p><p class="text-sm font-extrabold">${doneToday ? "✅ 완료" : "⏳ 진행 중"}</p></div>
       `;
     }
-
-    function renderCharacter() {
-      const level = Math.floor(state.xp / 100) + 1;
-      const stages = [
-        { minLv: 1, name: "수학 알", emoji: "🥚", img: "char1.png", msg: "첫 문제를 풀면 부화할 수 있어요!" },
-        { minLv: 2, name: "수학 병아리", emoji: "🐣", img: "char2.png", msg: "좋은 페이스예요! 계속 가볼까요?" },
-        { minLv: 4, name: "수학 학생", emoji: "🦊", img: "char3.png", msg: "실력이 쑥쑥 늘고 있어요!" },
-        { minLv: 7, name: "수학 박사", emoji: "🦉", img: "char4.png", msg: "대단해요! 이제 고난도도 거뜬하죠?" },
-        { minLv: 10, name: "수학 마스터", emoji: "🦁", img: "char5.png", msg: "최고의 Math Vocab 마스터!" }
-      ];
-      let cur = stages[0];
-      stages.forEach(s => { if (level >= s.minLv) cur = s; });
-
-      document.getElementById("char-name").textContent = `Lv.${level} ${cur.name}`;
-      document.getElementById("char-emoji").textContent = cur.emoji;
-      const imgEl = document.getElementById("char-img");
-      if (imgEl.getAttribute("src") !== cur.img) imgEl.src = cur.img;
-      document.getElementById("char-bubble").textContent = cur.msg;
-      document.getElementById("coin-display").textContent = state.coins;
-
-      const stageEl = document.getElementById("char-stage");
-      stageEl.className = `relative w-24 h-24 rounded-2xl flex items-center justify-center border-2 border-indigo-100 shrink-0 transition-all ${state.equipped.bg || "bg-indigo-50"}`;
-
-      const findIcon = id => (SHOP_ITEMS.find(i => i.id === id) || {}).icon || "";
-      document.getElementById("char-hat").textContent = findIcon(state.equipped.hat);
-      document.getElementById("char-glasses").textContent = findIcon(state.equipped.glasses);
-      document.getElementById("char-badge").textContent = findIcon(state.equipped.badge);
-    }
-
-    function openShop() {
-      clearQuizTimer();
-      document.getElementById("content").innerHTML = `
-        <div class="space-y-4 fade-in">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold text-slate-800">🛍️ 캐릭터 꾸미기 상점</h2>
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">보유: 🪙 ${state.coins}</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            ${SHOP_ITEMS.map(item => {
-              const owned = state.ownedItems.includes(item.id);
-              const val = item.slot === "bg" ? item.value : item.id;
-              const equipped = state.equipped[item.slot] === val;
-              return `
-                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 text-center space-y-2">
-                  <div class="text-3xl">${item.icon}</div>
-                  <p class="font-bold text-sm text-slate-800">${item.name}</p>
-                  ${owned
-                    ? `<button onclick="toggleEquip('${item.id}')" class="w-full py-1.5 rounded-lg text-xs font-bold cursor-pointer ${equipped ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"}">${equipped ? "장착 중 (해제)" : "장착하기"}</button>`
-                    : `<button onclick="buyItem('${item.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">🪙 ${item.price} 구매</button>`
-                  }
-                </div>
-              `;
-            }).join("")}
-          </div>
-          <button onclick="showWelcome()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">홈으로 돌아가기</button>
-        </div>
-      `;
-    }
-
-    function buyItem(id) {
-      const item = SHOP_ITEMS.find(i => i.id === id);
-      if (!item || state.ownedItems.includes(id)) return;
-      if (state.coins < item.price) {
-        alert("코인이 부족해요! 문제를 풀거나 단어 학습 체크로 코인을 모아보세요.");
-        return;
-      }
-      state.coins -= item.price;
-      state.ownedItems.push(id);
-      state.equipped[item.slot] = item.slot === "bg" ? item.value : item.id;
-      saveState();
-      renderCharacter();
-      openShop();
-    }
-
-    function toggleEquip(id) {
-      const item = SHOP_ITEMS.find(i => i.id === id);
-      if (!item) return;
-      const val = item.slot === "bg" ? item.value : item.id;
-      state.equipped[item.slot] = state.equipped[item.slot] === val ? (item.slot === "bg" ? "bg-indigo-50" : "") : val;
-      saveState();
-      renderCharacter();
-      openShop();
-    }
-
-    function updateReviewButton() {
-      const grade = getSelectedGrade();
-      const count = state.wrongWords.filter(w => w.grade === grade).length;
-      document.getElementById("review-btn").textContent = `오답 복습 (${count})`;
-    }
-
-    function updateMenuHint() {
-      const grade = getSelectedGrade();
-      const diff = getSelectedDiff();
-      const pool = getFilteredPool(grade, diff);
-      const timerOn = document.getElementById("timer-toggle").checked;
-      document.getElementById("menu-hint").textContent =
-        `Grade ${grade} • ${diff === "all" ? "전체" : diff} (${pool.length}단어)${timerOn ? " • 타이머 ON" : ""}`;
-      updateReviewButton();
-    }
-
-    // ===== Real-time Search =====
-    function handleSearch(query) {
-      const clearBtn = document.getElementById("search-clear");
-      const trimmed = query.trim().toLowerCase();
-      if (!trimmed) {
-        clearBtn.classList.add("hidden");
-        return;
-      }
-      clearBtn.classList.remove("hidden");
-
-      const results = [];
-      Object.keys(vocabulary).forEach(g => {
-        vocabulary[g].forEach(w => {
-          if (
-            w[0].toLowerCase().includes(trimmed) ||
-            w[1].toLowerCase().includes(trimmed) ||
-            w[3].toLowerCase().includes(trimmed)
-          ) {
-            results.push({ grade: Number(g), word: w[0], meaning: w[1], diff: w[2], desc: w[3] });
-          }
-        });
+    function buildEquippedChips(char, eq) {
+      const chips = [];
+      ["acc", "title", "bg"].forEach(slot => {
+        if (!eq[slot]) return;
+        const item = char.items.find(i => i.id === eq[slot]);
+        if (item) chips.push(`<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">${item.icon} ${item.name}</span>`);
       });
-
-      const content = document.getElementById("content");
-      if (results.length === 0) {
-        content.innerHTML = `<p class="text-slate-500 text-center py-8">"${query}"에 대한 검색 결과가 없습니다.</p>`;
-        return;
-      }
-
-      content.innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-bold text-slate-800">검색 결과 (${results.length}건)</h2>
-          <button onclick="clearSearch()" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">닫기</button>
+      return chips.length ? chips.join("") : `<span class="text-xs text-slate-400">장착한 아이템 없음</span>`;
+    }
+    function renderCharacterSummary() {
+      const level = Math.floor(state.xp / 100) + 1;
+      const char = getCurrentChar();
+      const eq = getEquippedFor(char.id);
+      const bgItem = char.items.find(i => i.id === eq.bg);
+      document.getElementById("char-name").textContent = `Lv.${level} ${char.name}`;
+      document.getElementById("char-emoji").textContent = char.emoji;
+      document.getElementById("coin-display").textContent = state.coins;
+      document.getElementById("char-stage").className = `w-24 h-24 rounded-2xl flex items-center justify-center border-2 shrink-0 transition-all ${bgItem ? bgItem.value : char.defaultBg}`;
+      document.getElementById("char-equipped-chips").innerHTML = buildEquippedChips(char, eq);
+    }
+    function renderHomeStats() {
+      const el = document.getElementById("home-stats");
+      el.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-800">📊 최근 학습 기록</h3>
+          ${state.history.length ? `<button onclick="openConfirmModal()" class="px-3 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold cursor-pointer">초기화</button>` : ""}
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-1">
-          ${results.slice(0, 60).map(r => `
-            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-1">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">G${r.grade}</span>
-                  <span class="font-bold text-slate-900">${r.word}</span>
-                </div>
-                <button onclick="speakWord('${r.word.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 cursor-pointer">🔊</button>
-              </div>
-              <p class="text-sm font-semibold text-indigo-700">${r.meaning} <span class="text-xs font-medium text-slate-400">(${r.diff})</span></p>
-              <p class="text-xs text-slate-600">${r.desc}</p>
+        ${!state.history.length
+          ? `<p class="text-sm text-slate-400 py-4 text-center">아직 저장된 학습 기록이 없습니다. 문제 풀기 탭에서 첫 시험에 도전해 보세요!</p>`
+          : `<div class="divide-y divide-slate-100">${state.history.slice(0, 8).map(h => `
+              <div class="py-2.5 flex items-center justify-between text-sm">
+                <div><p class="font-bold text-slate-800">${h.title}</p><p class="text-xs text-slate-400">${h.date}</p></div>
+                <span class="font-bold text-indigo-600">${h.score}</span>
+              </div>`).join("")}</div>`}
+      `;
+    }
+
+    // ===== Concepts Tab =====
+    function renderConceptsPage() {
+      document.getElementById("concept-grade-pills").innerHTML = [6,7,8,9,10,11,12].map(g => `
+        <button onclick="selectConceptGrade(${g})" class="px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${g === activeConceptGrade ? "bg-indigo-600 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">
+          Grade ${g}
+        </button>
+      `).join("");
+
+      const list = CONCEPTS[activeConceptGrade] || [];
+      document.getElementById("concepts-list").innerHTML = list.map(c => `
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">Grade ${activeConceptGrade} 핵심 개념</span>
+            <h3 class="text-lg font-extrabold text-slate-800">${c.title}</h3>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 font-mono text-sm font-bold text-indigo-800">${c.formula}</div>
+            <p class="text-sm text-slate-600 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <span class="font-bold text-slate-700">예제:</span> ${c.example}
+          </div>
+        </article>
+      `).join("");
+    }
+    function selectConceptGrade(g) { activeConceptGrade = g; renderConceptsPage(); }
+
+    // ===== Shop Tab =====
+    function selectCharacter(charId) { state.selectedChar = charId; saveState(); renderCharacterSummary(); renderShopPage(); }
+    function renderShopPage() {
+      const char = getCurrentChar();
+      const eq = getEquippedFor(char.id);
+      const bgItem = char.items.find(i => i.id === eq.bg);
+      document.getElementById("shop-coin-display").textContent = state.coins;
+      document.getElementById("shop-char-emoji").textContent = char.emoji;
+      document.getElementById("shop-char-name").textContent = char.name;
+      document.getElementById("shop-char-desc").textContent = char.desc;
+      document.getElementById("shop-items-title").textContent = char.name;
+      document.getElementById("shop-char-stage").className = `w-28 h-28 rounded-3xl flex items-center justify-center border-4 shrink-0 transition-all ${bgItem ? bgItem.value : char.defaultBg}`;
+      document.getElementById("shop-equipped-chips").innerHTML = buildEquippedChips(char, eq);
+
+      document.getElementById("character-selector").innerHTML = CHARACTERS.map(c => {
+        const active = c.id === char.id;
+        return `<button onclick="selectCharacter('${c.id}')" class="p-3.5 rounded-2xl border-2 text-center transition cursor-pointer ${active ? "border-indigo-600 bg-indigo-50" : "border-slate-200 bg-slate-50 hover:bg-slate-100"}"><div class="text-4xl mb-1">${c.emoji}</div><p class="font-bold text-sm text-slate-800">${c.name}</p><p class="text-[11px] font-semibold ${active ? "text-indigo-600" : "text-slate-400"}">${active ? "선택됨" : "선택하기"}</p></button>`;
+      }).join("");
+
+      const slotLabels = { acc: "액세서리", bg: "배경 테마", title: "전용 칭호" };
+      document.getElementById("shop-items-grid").innerHTML = char.items.map(item => {
+        const owned = state.ownedItems.includes(item.id);
+        const equipped = eq[item.slot] === item.id;
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">${item.icon}</div>
+              <div><p class="text-[11px] font-bold text-indigo-600">${slotLabels[item.slot]}</p><p class="font-bold text-sm text-slate-800">${item.name}</p></div>
             </div>
-          `).join("")}
-        </div>
-      `;
+            ${owned
+              ? `<button onclick="toggleEquipItem('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition ${equipped ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"}">${equipped ? "해제" : "장착"}</button>`
+              : `<button onclick="buyCharItem('${item.id}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0 cursor-pointer transition">🪙 ${item.price}</button>`}
+          </div>`;
+      }).join("");
+    }
+    function buyCharItem(itemId) {
+      const char = getCurrentChar();
+      const item = char.items.find(i => i.id === itemId);
+      if (!item || state.ownedItems.includes(itemId)) return;
+      if (state.coins < item.price) { alert(`코인이 부족해요! (${item.price - state.coins} 코인 더 필요)`); return; }
+      state.coins -= item.price; state.ownedItems.push(itemId);
+      getEquippedFor(char.id)[item.slot] = itemId;
+      saveState(); renderShopPage(); renderCharacterSummary();
+    }
+    function toggleEquipItem(itemId) {
+      const char = getCurrentChar();
+      const item = char.items.find(i => i.id === itemId);
+      if (!item) return;
+      const eq = getEquippedFor(char.id);
+      eq[item.slot] = eq[item.slot] === itemId ? "" : itemId;
+      saveState(); renderShopPage(); renderCharacterSummary();
     }
 
-    function clearSearch() {
-      document.getElementById("search-input").value = "";
-      document.getElementById("search-clear").classList.add("hidden");
-      showWelcome();
+    // ===== Vocab Study Tab =====
+    function renderVocabControlsHint() {
+      const g = Number(document.getElementById("vocab-grade").value);
+      const d = document.getElementById("vocab-diff").value;
+      document.getElementById("vocab-hint").textContent = `Grade ${g} • ${d === "all" ? "전체" : d} (${getFilteredPool(g, d).length}단어)`;
     }
-
-    function showWelcome() {
-      clearQuizTimer();
-      document.getElementById("content").innerHTML = `
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">Welcome to Math Vocab!</h2>
-        <p class="text-slate-600 mb-4">Grade 6~12 학년, 난이도, 문제 유형(객관식/주관식/혼합), 출제 방향을 선택하거나 검색창에 단어를 입력해 바로 학습을 시작하세요.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600 bg-slate-50 rounded-xl p-4 border border-slate-200/60">
-          <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>연속 학습일(Streak)</b>: 퀴즈/시험 완료 또는 단어 학습 체크로 매일 🔥 스트릭을 이어가세요.</span></div>
-          <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>객관식 &amp; 주관식</b>: 주관식 정답 시 <b>+5 XP 보너스</b>가 추가되며 글자 수 힌트도 제공합니다.</span></div>
-          <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>캐릭터 &amp; 꾸미기 상점</b>: 학습할 때마다 쌓이는 코인으로 모자·안경·배경을 구매해 꾸며보세요.</span></div>
-          <div class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><b>통합 단어 검색</b>: 상단 검색창에서 Grade 6~12 전체 345개 단어를 실시간으로 찾을 수 있습니다.</span></div>
-        </div>
-      `;
-    }
-
-    // ===== Study Mode =====
     function startStudy() {
-      clearQuizTimer();
-      const grade = getSelectedGrade();
-      const diff = getSelectedDiff();
-      const pool = getFilteredPool(grade, diff);
-      if (pool.length === 0) {
-        alert("선택한 조건에 해당하는 단어가 없습니다.");
-        return;
-      }
+      const g = Number(document.getElementById("vocab-grade").value);
+      const d = document.getElementById("vocab-diff").value;
+      const pool = getFilteredPool(g, d);
+      if (!pool.length) { alert("선택한 조건의 단어가 없습니다."); return; }
       studyState = { list: pool, index: 0, flipped: false };
       renderStudyCard();
     }
-
     function renderStudyCard() {
       const item = studyState.list[studyState.index];
-      const total = studyState.list.length;
-      document.getElementById("content").innerHTML = `
+      document.getElementById("vocab-content").innerHTML = `
         <div class="space-y-4 fade-in">
           <div class="flex items-center justify-between text-sm">
-            <span class="font-bold text-indigo-700">Grade ${item.grade} 단어 학습</span>
-            <span class="font-semibold text-slate-500">${studyState.index + 1} / ${total}</span>
+            <span class="font-bold text-indigo-700">Grade ${item.grade} 플래시카드</span>
+            <span class="font-semibold text-slate-500">${studyState.index + 1} / ${studyState.list.length}</span>
           </div>
           <div onclick="flipStudyCard()" class="cursor-pointer rounded-2xl border-2 border-indigo-100 bg-slate-50 hover:bg-indigo-50/40 p-8 sm:p-10 text-center min-h-[240px] flex flex-col justify-center gap-3 transition">
             <div class="flex items-center justify-center gap-2">
@@ -957,161 +1039,135 @@
               <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">${item.diff}</span>
             </div>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">${item.word}</h2>
-            ${studyState.flipped ? `
-              <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                <p class="text-2xl font-bold text-[#3b4db3]">${item.meaning}</p>
-                <p class="text-sm text-slate-600">${item.desc}</p>
-              </div>
-            ` : `<p class="text-xs text-slate-400 pt-2">카드를 클릭하면 뜻과 설명이 보입니다</p>`}
+            ${studyState.flipped
+              ? `<div class="pt-3 border-t border-slate-200 space-y-1.5"><p class="text-2xl font-bold text-[#3b4db3]">${item.meaning}</p><p class="text-sm text-slate-600">${item.desc}</p></div>`
+              : `<p class="text-xs text-slate-400 pt-2">카드를 클릭하면 뜻과 설명이 보입니다</p>`}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button onclick="moveStudy(-1)" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold cursor-pointer">← 이전</button>
             <div class="flex gap-2">
               <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-sm font-semibold cursor-pointer">🔊 발음 듣기</button>
-              <button onclick="completeStudyCheck()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">✅ 오늘 학습 체크 (+10 XP/코인)</button>
+              <button onclick="completeStudyCheck()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">✅ 학습 체크 (+10 XP)</button>
             </div>
             <button onclick="moveStudy(1)" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">다음 →</button>
           </div>
         </div>
       `;
     }
-
-    function flipStudyCard() {
-      studyState.flipped = !studyState.flipped;
-      renderStudyCard();
-    }
-
+    function flipStudyCard() { studyState.flipped = !studyState.flipped; renderStudyCard(); }
     function moveStudy(delta) {
-      const len = studyState.list.length;
-      studyState.index = (studyState.index + delta + len) % len;
-      studyState.flipped = false;
-      renderStudyCard();
-      speakWord(studyState.list[studyState.index].word);
+      studyState.index = (studyState.index + delta + studyState.list.length) % studyState.list.length;
+      studyState.flipped = false; renderStudyCard(); speakWord(studyState.list[studyState.index].word);
+    }
+    function completeStudyCheck() { addXp(10); recordStudyActivity(); alert("오늘 학습 체크 완료! (+10 XP & +10 코인)"); }
+
+    function handleSearch(query) {
+      const clearBtn = document.getElementById("search-clear");
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) { clearBtn.classList.add("hidden"); renderStudyCard(); return; }
+      clearBtn.classList.remove("hidden");
+      const results = [];
+      Object.keys(vocabulary).forEach(g => vocabulary[g].forEach(w => {
+        if (w[0].toLowerCase().includes(trimmed) || w[1].toLowerCase().includes(trimmed) || w[3].toLowerCase().includes(trimmed)) {
+          results.push({ grade: Number(g), word: w[0], meaning: w[1], diff: w[2], desc: w[3] });
+        }
+      }));
+      const el = document.getElementById("vocab-content");
+      if (!results.length) { el.innerHTML = `<p class="text-slate-500 text-center py-8">"${query}" 검색 결과가 없습니다.</p>`; return; }
+      el.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-800">검색 결과 (${results.length}건)</h2>
+          <button onclick="clearSearch()" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">플래시카드로 돌아가기</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[480px] overflow-y-auto pr-1">
+          ${results.slice(0, 60).map(r => `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">G${r.grade}</span><span class="font-bold text-slate-900">${r.word}</span></div>
+                <button onclick="speakWord('${r.word.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 cursor-pointer">🔊</button>
+              </div>
+              <p class="text-sm font-semibold text-indigo-700">${r.meaning} <span class="text-xs font-medium text-slate-400">(${r.diff})</span></p>
+              <p class="text-xs text-slate-600">${r.desc}</p>
+            </div>`).join("")}
+        </div>
+      `;
+    }
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear").classList.add("hidden");
+      if (studyState.list.length) renderStudyCard();
     }
 
-    function completeStudyCheck() {
-      addXp(10);
-      recordStudyActivity();
-      alert("오늘 학습 체크 완료! (+10 XP & +10 코인)");
+    // ===== Quiz Tab =====
+    function updateMenuHint() {
+      const g = Number(document.getElementById("grade").value);
+      const d = document.getElementById("difficulty").value;
+      const timerOn = document.getElementById("timer-toggle").checked;
+      document.getElementById("menu-hint").textContent = `Grade ${g} • ${d === "all" ? "전체" : d} (${getFilteredPool(g, d).length}단어)${timerOn ? " • 타이머 ON" : ""}`;
+      document.getElementById("review-btn").textContent = `오답 복습 (${state.wrongWords.filter(w => w.grade === g).length})`;
     }
-
-    // ===== Quiz Launchers =====
     function startLevelTest() {
-      const grade = getSelectedGrade();
-      const diff = getSelectedDiff();
-      const pool = getFilteredPool(grade, diff);
-      if (pool.length === 0) {
-        alert("선택한 조건에 해당하는 단어가 없습니다.");
-        return;
-      }
-      const count = Math.min(15, pool.length);
-      launchQuiz(`Grade ${grade} 레벨 테스트`, shuffle(pool).slice(0, count), false, grade);
+      const g = Number(document.getElementById("grade").value);
+      const pool = getFilteredPool(g, document.getElementById("difficulty").value);
+      if (!pool.length) { alert("선택한 조건의 단어가 없습니다."); return; }
+      launchQuiz(`Grade ${g} 레벨 테스트`, shuffle(pool).slice(0, Math.min(15, pool.length)), false, g);
     }
-
-    function startExam(requestedCount) {
-      const grade = getSelectedGrade();
-      const diff = getSelectedDiff();
-      const pool = getFilteredPool(grade, diff);
-      if (pool.length === 0) {
-        alert("선택한 조건에 해당하는 단어가 없습니다.");
-        return;
-      }
-      const count = Math.min(requestedCount, pool.length);
-      const useTimer = document.getElementById("timer-toggle").checked;
-      const seconds = useTimer ? (requestedCount >= 50 ? 25 * 60 : 10 * 60) : 0;
-      launchQuiz(`Grade ${grade} ${count}문제 시험`, shuffle(pool).slice(0, count), true, grade, seconds);
+    function startExam(n) {
+      const g = Number(document.getElementById("grade").value);
+      const pool = getFilteredPool(g, document.getElementById("difficulty").value);
+      if (!pool.length) { alert("선택한 조건의 단어가 없습니다."); return; }
+      const count = Math.min(n, pool.length);
+      const sec = document.getElementById("timer-toggle").checked ? (n >= 50 ? 25 * 60 : 10 * 60) : 0;
+      launchQuiz(`Grade ${g} ${count}문제 시험`, shuffle(pool).slice(0, count), true, g, sec);
     }
-
     function startReview() {
-      const grade = getSelectedGrade();
-      const pool = state.wrongWords.filter(w => w.grade === grade);
-      if (pool.length === 0) {
-        alert(`Grade ${grade}에 복습할 오답이 없습니다!`);
-        return;
-      }
-      launchQuiz(`Grade ${grade} 오답 복습`, shuffle(pool), false, grade);
+      const g = Number(document.getElementById("grade").value);
+      const pool = state.wrongWords.filter(w => w.grade === g);
+      if (!pool.length) { alert(`Grade ${g}에 복습할 오답이 없습니다!`); return; }
+      launchQuiz(`Grade ${g} 오답 복습`, shuffle(pool), false, g);
     }
-
     function launchQuiz(title, items, isExam, grade, timerSeconds = 0) {
       clearQuizTimer();
       const qType = document.getElementById("question-type").value;
       const direction = document.getElementById("quiz-direction").value;
-
-      const questions = items.map(item => ({
-        ...item,
-        type: qType === "mixed" ? (Math.random() < 0.5 ? "mc" : "sa") : qType,
-        dir: direction === "mixed" ? (Math.random() < 0.5 ? "ko-en" : "en-ko") : direction
-      }));
-
       quizState = {
-        title,
-        grade,
-        isExam,
-        questions,
-        index: 0,
-        score: 0,
-        answered: false,
-        timeLeft: timerSeconds
+        title, grade, isExam, index: 0, score: 0, answered: false, timeLeft: timerSeconds,
+        questions: items.map(item => ({
+          ...item,
+          type: qType === "mixed" ? (Math.random() < 0.5 ? "mc" : "sa") : qType,
+          dir: direction === "mixed" ? (Math.random() < 0.5 ? "ko-en" : "en-ko") : direction
+        }))
       };
-
       if (timerSeconds > 0) {
         timerInterval = setInterval(() => {
           if (!quizState) return;
           quizState.timeLeft -= 1;
           const el = document.getElementById("quiz-timer");
           if (el) {
-            const m = Math.floor(Math.max(0, quizState.timeLeft) / 60);
-            const s = Math.max(0, quizState.timeLeft) % 60;
+            const m = Math.floor(Math.max(0, quizState.timeLeft) / 60), s = Math.max(0, quizState.timeLeft) % 60;
             el.textContent = `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
           }
-          if (quizState.timeLeft <= 0) {
-            clearQuizTimer();
-            finishQuiz();
-          }
+          if (quizState.timeLeft <= 0) { clearQuizTimer(); finishQuiz(); }
         }, 1000);
       }
-
       renderQuestion();
     }
-
     function renderQuestion() {
-      const q = quizState.questions[quizState.index];
-      const total = quizState.questions.length;
+      const q = quizState.questions[quizState.index], total = quizState.questions.length;
       quizState.answered = false;
-
       const promptText = q.dir === "ko-en" ? q.meaning : q.word;
       const subLabel = q.dir === "ko-en" ? "영어 단어를 고르거나 입력하세요" : "알맞은 한글 뜻을 고르거나 입력하세요";
-
-      const m = Math.floor(Math.max(0, quizState.timeLeft) / 60);
-      const s = Math.max(0, quizState.timeLeft) % 60;
+      const m = Math.floor(Math.max(0, quizState.timeLeft) / 60), s = Math.max(0, quizState.timeLeft) % 60;
 
       let interactionHtml = "";
       if (q.type === "mc") {
-        const sameGradePool = getFilteredPool(q.grade, "all").filter(x => x.word !== q.word);
-        const distractors = shuffle(sameGradePool).slice(0, 3);
-        const options = shuffle([q, ...distractors]);
-        interactionHtml = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="choices">
-            ${options.map(opt => {
-              const label = q.dir === "ko-en" ? opt.word : opt.meaning;
-              const isRight = opt.word === q.word;
-              return `<button onclick="selectMC(this, ${isRight})" class="choice-btn p-4 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-800 text-left cursor-pointer">${label}</button>`;
-            }).join("")}
-          </div>
-        `;
+        const options = shuffle([q, ...shuffle(getFilteredPool(q.grade, "all").filter(x => x.word !== q.word)).slice(0, 3)]);
+        interactionHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="choices">${options.map(opt => `<button onclick="selectMC(this, ${opt.word === q.word})" class="choice-btn p-4 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-800 text-left cursor-pointer">${q.dir === "ko-en" ? opt.word : opt.meaning}</button>`).join("")}</div>`;
       } else {
         const hint = q.dir === "ko-en" ? `글자 수 힌트: ${q.word.length}자 (첫 글자: ${q.word[0]})` : "한글 뜻 입력";
-        interactionHtml = `
-          <div class="space-y-3">
-            <p class="text-xs font-semibold text-indigo-600">${hint}</p>
-            <input id="sa-input" type="text" placeholder="정답을 입력하세요..." autocomplete="off"
-              class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-base font-medium" />
-            <button onclick="submitSA()" class="btn-primary w-full py-3 rounded-xl font-bold text-sm cursor-pointer">정답 확인</button>
-          </div>
-        `;
+        interactionHtml = `<div class="space-y-3"><p class="text-xs font-semibold text-indigo-600">${hint}</p><input id="sa-input" type="text" placeholder="정답을 입력하세요..." autocomplete="off" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-base font-medium" /><button onclick="submitSA()" class="btn-primary w-full py-3 rounded-xl font-bold text-sm cursor-pointer">정답 확인</button></div>`;
       }
-
-      document.getElementById("content").innerHTML = `
+      document.getElementById("quiz-content").innerHTML = `
         <div class="space-y-5 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span class="font-bold text-slate-800">${quizState.title}</span>
@@ -1120,11 +1176,7 @@
               <span class="font-bold text-indigo-600">${quizState.index + 1} / ${total}</span>
             </div>
           </div>
-
-          <div class="w-full bg-slate-200 rounded-full h-2">
-            <div class="bg-[#4f63d2] h-full rounded-full transition-all duration-300" style="width:${((quizState.index + 1) / total) * 100}%"></div>
-          </div>
-
+          <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-[#4f63d2] h-full rounded-full transition-all duration-300" style="width:${((quizState.index + 1) / total) * 100}%"></div></div>
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2">
             <div class="flex items-center justify-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">Grade ${q.grade}</span>
@@ -1135,65 +1187,38 @@
             <p class="text-xs text-slate-500">${subLabel}</p>
             ${q.dir === "en-ko" ? `<button onclick="speakWord('${q.word.replace(/'/g, "\\'")}')" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-bold cursor-pointer">🔊 미국 발음 듣기</button>` : ""}
           </div>
-
           ${interactionHtml}
           <div id="feedback"></div>
         </div>
       `;
-
       if (q.dir === "en-ko") speakWord(q.word);
       const input = document.getElementById("sa-input");
-      if (input) {
-        input.focus();
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") {
-            if (!quizState.answered) submitSA();
-            else nextQuestion();
-          }
-        });
-      }
+      if (input) { input.focus(); input.addEventListener("keydown", e => { if (e.key === "Enter") { if (!quizState.answered) submitSA(); else nextQuestion(); } }); }
     }
-
     function selectMC(btn, isRight) {
       if (quizState.answered) return;
       quizState.answered = true;
       const q = quizState.questions[quizState.index];
-      document.querySelectorAll("#choices button").forEach(b => {
-        b.disabled = true;
-        const target = q.dir === "ko-en" ? q.word : q.meaning;
-        if (b.textContent === target) b.classList.add("choice-correct");
-      });
+      document.querySelectorAll("#choices button").forEach(b => { b.disabled = true; if (b.textContent === (q.dir === "ko-en" ? q.word : q.meaning)) b.classList.add("choice-correct"); });
       if (!isRight) btn.classList.add("choice-wrong");
       handleAnswer(isRight, q, 10);
     }
-
     function submitSA() {
       if (quizState.answered) return;
       const val = document.getElementById("sa-input").value.trim().toLowerCase();
       if (!val) return;
-      quizState.answered = true;
-      document.getElementById("sa-input").disabled = true;
+      quizState.answered = true; document.getElementById("sa-input").disabled = true;
       const q = quizState.questions[quizState.index];
-      const isRight = q.dir === "ko-en"
-        ? val === q.word.toLowerCase()
-        : q.meaning.toLowerCase().includes(val) && val.length >= 1;
-      handleAnswer(isRight, q, 15);
+      handleAnswer(q.dir === "ko-en" ? val === q.word.toLowerCase() : q.meaning.toLowerCase().includes(val), q, 15);
     }
-
     function handleAnswer(isRight, q, xpGain) {
       if (isRight) {
-        quizState.score += 1;
-        addXp(xpGain);
+        quizState.score += 1; addXp(xpGain);
         state.wrongWords = state.wrongWords.filter(w => !(w.grade === q.grade && w.word === q.word));
-      } else {
-        if (!state.wrongWords.some(w => w.grade === q.grade && w.word === q.word)) {
-          state.wrongWords.push({ grade: q.grade, word: q.word, meaning: q.meaning, diff: q.diff, desc: q.desc });
-        }
+      } else if (!state.wrongWords.some(w => w.grade === q.grade && w.word === q.word)) {
+        state.wrongWords.push({ grade: q.grade, word: q.word, meaning: q.meaning, diff: q.diff, desc: q.desc });
       }
-      saveState();
-      updateReviewButton();
-      speakWord(q.word);
-
+      saveState(); updateMenuHint(); speakWord(q.word);
       document.getElementById("feedback").innerHTML = `
         <div class="p-4 rounded-xl border ${isRight ? "bg-emerald-50 border-emerald-200" : "bg-red-50 border-red-200"} space-y-2 fade-in">
           <div class="flex items-center justify-between">
@@ -1201,96 +1226,41 @@
             <button onclick="speakWord('${q.word.replace(/'/g, "\\'")}')" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">🔊 듣기</button>
           </div>
           <p class="text-sm text-slate-600">${q.desc}</p>
-          <button onclick="nextQuestion()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold cursor-pointer">
-            ${quizState.index + 1 < quizState.questions.length ? "다음 문제 →" : "결과 보기"}
-          </button>
+          <button onclick="nextQuestion()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold cursor-pointer">${quizState.index + 1 < quizState.questions.length ? "다음 문제 →" : "결과 보기"}</button>
         </div>
       `;
     }
-
-    function nextQuestion() {
-      quizState.index += 1;
-      if (quizState.index < quizState.questions.length) {
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    }
-
+    function nextQuestion() { quizState.index += 1; if (quizState.index < quizState.questions.length) renderQuestion(); else finishQuiz(); }
     function finishQuiz() {
-      clearQuizTimer();
-      recordStudyActivity();
-      const total = quizState.questions.length;
-      const pct = Math.round((quizState.score / total) * 100);
-      state.history.unshift({
-        date: new Date().toLocaleString("ko-KR"),
-        title: quizState.title,
-        score: `${quizState.score}/${total} (${pct}%)`
-      });
-      state.history = state.history.slice(0, 30);
-      saveState();
-
-      document.getElementById("content").innerHTML = `
-        <div class="text-center py-6 space-y-4 fade-in">
+      clearQuizTimer(); recordStudyActivity();
+      const total = quizState.questions.length, pct = Math.round((quizState.score / total) * 100);
+      state.history.unshift({ date: new Date().toLocaleString("ko-KR"), title: quizState.title, score: `${quizState.score}/${total} (${pct}%)` });
+      state.history = state.history.slice(0, 30); saveState();
+      document.getElementById("quiz-content").innerHTML = `
+        <div class="text-center py-8 space-y-4 fade-in">
           <div class="text-5xl">${pct >= 80 ? "🎉" : "👏"}</div>
           <h2 class="text-2xl font-extrabold text-slate-800">${quizState.title} 완료!</h2>
           <p class="text-lg font-bold text-indigo-600">${quizState.score} / ${total} 정답 (${pct}%)</p>
           <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-            <button onclick="showWelcome()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">홈으로</button>
+            <button onclick="switchTab('home')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">홈으로</button>
             <button onclick="startReview()" class="bg-slate-600 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">오답 복습하기</button>
           </div>
         </div>
       `;
     }
 
-    // ===== Stats & Confirm Modal =====
-    function showStats() {
-      clearQuizTimer();
-      const content = document.getElementById("content");
-      content.innerHTML = `
-        <div class="space-y-4 fade-in">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold text-slate-800">학습 기록</h2>
-            <button onclick="openConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold cursor-pointer">기록 초기화</button>
-          </div>
-          ${state.history.length === 0
-            ? `<p class="text-slate-500 py-8 text-center">아직 저장된 학습 기록이 없습니다.</p>`
-            : `<div class="divide-y divide-slate-100">
-                ${state.history.map(h => `
-                  <div class="py-3 flex items-center justify-between text-sm">
-                    <div>
-                      <p class="font-bold text-slate-800">${h.title}</p>
-                      <p class="text-xs text-slate-400">${h.date}</p>
-                    </div>
-                    <span class="font-bold text-indigo-600">${h.score}</span>
-                  </div>
-                `).join("")}
-              </div>`
-          }
-        </div>
-      `;
-    }
-
-    function openConfirmModal() {
-      document.getElementById("confirm-modal").classList.remove("hidden");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("confirm-modal").classList.add("hidden");
-    }
-
-    function confirmClearHistory() {
-      state.history = [];
-      saveState();
-      closeConfirmModal();
-      showStats();
-    }
+    // ===== Modal =====
+    function openConfirmModal() { document.getElementById("confirm-modal").classList.remove("hidden"); }
+    function closeConfirmModal() { document.getElementById("confirm-modal").classList.add("hidden"); }
+    function confirmClearHistory() { state.history = []; saveState(); closeConfirmModal(); renderHomeStats(); }
 
     // Init
     renderXpBanner();
     renderStreakBanner();
-    renderCharacter();
+    renderCharacterSummary();
+    renderHomeStats();
     updateMenuHint();
+    renderVocabControlsHint();
   </script>
 </body>
 </html>
