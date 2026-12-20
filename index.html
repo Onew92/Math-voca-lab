@@ -142,9 +142,9 @@
           <div class="flex flex-col gap-1.5">
             <label for="vocab-grade" class="text-xs font-bold text-slate-500 uppercase tracking-wide">학년 선택 (Grade)</label>
             <select id="vocab-grade" onchange="syncGrade(this.value); renderVocabControlsHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
-              <option value="6">Grade 6 (75단어)</option>
-              <option value="7">Grade 7 (75단어)</option>
-              <option value="8">Grade 8 (75단어)</option>
+              <option value="6">Grade 6 (100단어)</option>
+              <option value="7">Grade 7 (100단어)</option>
+              <option value="8">Grade 8 (100단어)</option>
               <option value="9">Grade 9 (30단어)</option>
               <option value="10">Grade 10 (30단어)</option>
               <option value="11">Grade 11 (30단어)</option>
@@ -185,9 +185,9 @@
           <div class="flex flex-col gap-1.5">
             <label for="grade" class="text-xs font-bold text-slate-500 uppercase tracking-wide">학년 선택 (Grade)</label>
             <select id="grade" onchange="syncGrade(this.value); updateMenuHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400">
-              <option value="6">Grade 6 (75단어)</option>
-              <option value="7">Grade 7 (75단어)</option>
-              <option value="8">Grade 8 (75단어)</option>
+              <option value="6">Grade 6 (100단어)</option>
+              <option value="7">Grade 7 (100단어)</option>
+              <option value="8">Grade 8 (100단어)</option>
               <option value="9">Grade 9 (30단어)</option>
               <option value="10">Grade 10 (30단어)</option>
               <option value="11">Grade 11 (30단어)</option>
@@ -391,7 +391,32 @@
         ["Outlier", "이상치", "Hard", "다른 자료들과 동떨어진 극단적인 값"],
         ["Variability", "산포도(변동성)", "Hard", "자료들이 흩어져 있는 정도"],
         ["Absolute Deviation", "절대 편차", "Hard", "자료 값과 평균 사이의 거리의 절댓값"],
-        ["Mean Absolute Deviation", "평균절대편차(MAD)", "Hard", "각 자료의 절대 편차들을 평균 낸 값"]
+        ["Mean Absolute Deviation", "평균절대편차(MAD)", "Hard", "각 자료의 절대 편차들을 평균 낸 값"],
+        ["Simplify", "약분하다 / 간단히 하다", "Easy", "분수나 식을 가장 간단한 형태로 줄이는 것"],
+        ["Common Denominator", "공통분모", "Easy", "둘 이상의 분수를 통분할 때 같게 맞춘 분모"],
+        ["Common Factor", "공약수", "Easy", "두 수 이상에 공통으로 있는 약수"],
+        ["Common Multiple", "공배수", "Easy", "두 수 이상에 공통으로 있는 배수"],
+        ["Estimate", "어림잡다 / 추정값", "Easy", "정확한 계산 전에 반올림 등으로 대략 구한 값"],
+        ["Rounding", "반올림", "Easy", "특정 자릿수 아래의 수를 올리거나 버리는 것"],
+        ["Number Line", "수직선", "Easy", "수의 크기와 순서를 직선 위에 나타낸 선"],
+        ["Base (Exponent)", "밑(거듭제곱)", "Easy", "거듭제곱에서 반복해서 곱하는 수"],
+        ["Square", "제곱", "Easy", "어떤 수를 두 번 곱하는 것 (n²)"],
+        ["Cube", "세제곱", "Medium", "어떤 수를 세 번 곱하는 것 (n³)"],
+        ["Evaluate", "값을 구하다 / 계산하다", "Medium", "식에 주어진 수를 대입해 결과를 계산하는 것"],
+        ["Substitute", "대입하다", "Medium", "문자 자리에 주어진 숫자를 대신 넣는 것"],
+        ["Solution Set", "해집합", "Medium", "방정식이나 부등식을 참으로 만드는 모든 값의 모임"],
+        ["Right Triangle", "직각삼각형", "Easy", "한 각의 크기가 90°인 삼각형"],
+        ["Base (Geometry)", "밑변 / 밑면", "Easy", "도형의 넓이나 부피를 잴 때 기준이 되는 변이나 면"],
+        ["Height", "높이", "Easy", "밑변이나 밑면에서 꼭짓점까지의 수직 거리"],
+        ["Face", "면", "Easy", "입체도형을 둘러싸고 있는 평면 다각형"],
+        ["Rectangular Prism", "직육면체", "Easy", "모든 면이 직사각형인 각기둥"],
+        ["Triangular Prism", "삼각기둥", "Medium", "밑면이 삼각형인 각기둥"],
+        ["Quartile", "사분위수", "Hard", "자료를 크기순으로 나열해 4등분하는 경계값"],
+        ["First Quartile (Q1)", "제1사분위수", "Hard", "하위 25% 지점에 해당하는 중앙값"],
+        ["Third Quartile (Q3)", "제3사분위수", "Hard", "상위 25%(누적 75%) 지점에 해당하는 중앙값"],
+        ["Frequency", "도수(빈도)", "Easy", "어떤 값이나 구간이 나타난 횟수"],
+        ["Frequency Table", "도수분포표", "Medium", "자료의 구간별 도수를 표로 정리한 것"],
+        ["Symmetry", "대칭", "Easy", "선이나 점을 기준으로 모양이 똑같이 포개지는 성질"]
       ],
       7: [
         ["Equation", "방정식", "Easy", "등호를 포함하며 미지수에 따라 참/거짓이 갈리는 식"],
@@ -468,7 +493,32 @@
         ["Complementary", "여각의", "Medium", "두 각의 합이 90°인 관계"],
         ["Theoretical", "이론적인", "Medium", "실제 실험 대신 수학적 계산으로 구한"],
         ["Dependent Event", "종속 사건", "Hard", "앞선 사건의 결과가 다음 사건 확률에 영향을 주는 사건"],
-        ["Independent Event", "독립 사건", "Hard", "서로의 확률에 영향을 주지 않는 두 사건"]
+        ["Independent Event", "독립 사건", "Hard", "서로의 확률에 영향을 주지 않는 두 사건"],
+        ["Additive Identity", "덧셈의 항등원(0)", "Easy", "어떤 수에 더해도 자기 자신이 나오게 하는 수 0"],
+        ["Multiplicative Identity", "곱셈의 항등원(1)", "Easy", "어떤 수에 곱해도 자기 자신이 나오게 하는 수 1"],
+        ["Zero Pair", "0 쌍(제로 페어)", "Easy", "합이 0이 되는 양수와 음수 쌍 (예: +3과 -3)"],
+        ["Integer Operations", "정수 사칙연산", "Easy", "양의 정수·0·음의 정수의 덧셈, 뺄셈, 곱셈, 나눗셈"],
+        ["Absolute Value (Diff)", "두 수 사이의 거리", "Medium", "수직선 위 두 수 a, b의 거리를 |a - b|로 나타낸 값"],
+        ["Proportional Table", "비례표", "Easy", "y/x 비율이 모든 행에서 일정하게 나오는 표"],
+        ["Cross Multiply", "대각선 곱셈", "Easy", "비례식 a/b = c/d에서 ad = bc로 푸는 방법"],
+        ["Sales Tax", "판매세(부가세)", "Easy", "물건 가격에 일정 비율로 추가로 붙는 세금"],
+        ["Discount Rate", "할인율", "Easy", "정가에서 깎아주는 비율(%)"],
+        ["Principal Amount", "원금", "Easy", "이자를 계산하는 기준이 되는 처음 금액"],
+        ["Expand", "전개하다", "Easy", "분배법칙을 써서 괄호를 풀어 식으로 나타내는 것"],
+        ["Simplify Expression", "식 간단히 하기", "Easy", "동류항을 묶고 괄호를 풀어 가장 간단히 정리하는 것"],
+        ["Coefficient of 1", "계수 1", "Easy", "문자 x 앞에 1이 생략되어 있음을 뜻함 (x = 1x)"],
+        ["Isolate Variable", "변수 분리하기", "Easy", "방정식을 풀기 위해 변수를 한쪽 변에만 남기는 것"],
+        ["Boundary Point", "경계점(부등식)", "Medium", "수직선에서 부등식의 해가 시작되는 기준 점"],
+        ["Open Circle", "빈 동그라미(제외)", "Easy", "수직선에서 < 또는 > 처럼 경계값을 포함하지 않을 때 표시"],
+        ["Closed Circle", "채운 동그라미(포함)", "Easy", "수직선에서 ≤ 또는 ≥ 처럼 경계값을 포함할 때 표시"],
+        ["Radius vs Diameter", "반지름과 지름", "Easy", "지름(d)은 반지름(r)의 정확히 두 배 (d = 2r)"],
+        ["Semicircle Area", "반원의 넓이", "Medium", "원의 넓이를 2로 나눈 ½πr²"],
+        ["Interior Angle Sum", "내각의 합", "Easy", "삼각형 세 내각의 합은 항상 180°"],
+        ["Tree Diagram", "수형도(나무 그림)", "Medium", "가능한 모든 경우의 수를 가지처럼 뻗어 그린 그림"],
+        ["Simulation", "시뮬레이션(모의실험)", "Hard", "실제 상황 대신 주사위나 난수로 확률을 실험하는 것"],
+        ["Inference", "통계적 추론", "Hard", "표본 결과를 바탕으로 전체 모집단의 특성을 예측하는 것"],
+        ["Skewed Data", "치우친 자료", "Hard", "자료가 한쪽 방향으로 길게 꼬리를 끄는 분포"],
+        ["Center of Data", "자료의 중심", "Easy", "평균이나 중앙값처럼 자료의 대표 위치를 나타내는 값"]
       ],
       8: [
         ["Exponent", "지수", "Easy", "밑을 몇 번 곱하는지 나타내는 수"],
@@ -545,7 +595,32 @@
         ["Congruent Figures", "합동 도형", "Easy", "모양과 크기가 완전히 일치하는 두 도형"],
         ["Exterior Angle Theorem", "외각의 정리", "Hard", "삼각형의 한 외각은 이웃하지 않는 두 내각의 합과 같음"],
         ["Distance Formula", "거리 공식", "Hard", "좌표평면 위 두 점 사이의 거리를 구하는 공식"],
-        ["Volume of Cylinder", "원기둥의 부피", "Medium", "밑넓이 × 높이 (πr²h)"]
+        ["Volume of Cylinder", "원기둥의 부피", "Medium", "밑넓이 × 높이 (πr²h)"],
+        ["Volume of Cone", "원뿔의 부피", "Medium", "원기둥 부피의 1/3 (⅓πr²h)"],
+        ["Volume of Sphere", "구의 부피", "Hard", "반지름 r인 구의 부피 (⁴⁄₃πr³)"],
+        ["Cube (Volume)", "정육면체 부피", "Easy", "한 모서리 길이의 세제곱 (s³)"],
+        ["Hypotenuse Check", "직각삼각형 판별", "Medium", "세 변이 a²+b²=c²을 만족하면 직각삼각형임"],
+        ["Converse of Pythagorean", "피타고라스 정리의 역", "Hard", "a²+b²=c²이 성립하면 그 삼각형은 직각삼각형이라는 정리"],
+        ["Rational Approximation", "무리수의 유리수 근사", "Medium", "√2 ≈ 1.41처럼 무리수를 가까운 소수로 어림하는 것"],
+        ["Decimal Expansion", "소수 전개", "Easy", "분수나 수를 소수 형태로 끝까지 펼쳐 쓴 표현"],
+        ["Coefficient of Determination", "선형 기울기 계수", "Hard", "일차함수 y=mx+b에서 변화율 m이 나타내는 비율"],
+        ["Y-Intercept", "y절편", "Easy", "직선이 y축과 만나는 점의 y좌표 (x=0일 때)"],
+        ["X-Intercept", "x절편", "Easy", "직선이 x축과 만나는 점의 x좌표 (y=0일 때)"],
+        ["Positive Slope", "양의 기울기", "Easy", "오른쪽 위로 올라가는 직선의 기울기 (m > 0)"],
+        ["Negative Slope", "음의 기울기", "Easy", "오른쪽 아래로 내려가는 직선의 기울기 (m < 0)"],
+        ["Zero Slope", "기울기 0 (수평선)", "Easy", "가로로 평평한 직선의 기울기 (y = b)"],
+        ["Undefined Slope", "정의되지 않는 기울기", "Medium", "세로 직선의 기울기 (분모 x 변화량이 0)"],
+        ["Rise over Run", "y증가량 / x증가량", "Easy", "기울기를 쉽게 구할 때 쓰는 세로 변화량 ÷ 가로 변화량"],
+        ["Function Notation", "함수 표기법", "Easy", "y 대신 f(x)를 써서 입력과 출력을 나타내는 표기"],
+        ["Input", "입력값 (x)", "Easy", "함수에 집어넣는 독립변수 x값"],
+        ["Output", "출력값 (y)", "Easy", "함수 계산을 거쳐 나오는 종속변수 y값"],
+        ["Trend Line", "추세선", "Medium", "산점도에서 자료의 전반적인 방향을 보여주는 직선"],
+        ["Linear Association", "선형 상관관계", "Medium", "산점도의 점들이 직선 모양을 따라 퍼져 있는 관계"],
+        ["Nonlinear Association", "비선형 상관관계", "Hard", "산점도의 점들이 곡선 형태로 퍼져 있는 관계"],
+        ["Alternate Interior Angles", "엇각", "Medium", "평행선을 횡단선이 지날 때 안쪽에서 엇갈린 같은 크기의 각"],
+        ["Corresponding Angles", "동위각", "Medium", "평행선을 횡단선이 지날 때 같은 위치에 있는 같은 크기의 각"],
+        ["Same-Side Interior Angles", "동측내각", "Hard", "평행선 안쪽 같은 편에 있어 합이 180°가 되는 두 각"],
+        ["Image / Pre-image", "상(변환 후) / 원상(변환 전)", "Medium", "도형을 이동·변환하기 전과 후의 도형 명칭"]
       ],
       9: [
         ["Quadratic Formula", "근의 공식", "Easy", "이차방정식의 해를 구하는 공식 x = (-b ± √(b²-4ac)) / 2a"],
