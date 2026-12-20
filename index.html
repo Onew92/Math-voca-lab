@@ -1040,79 +1040,329 @@
       `;
     }
 
-  // ===== Concepts Tab + English Practice Problems =====
+// ===== Concepts Tab + English Practice Problems (개념당 3문제, 총 168문제) =====
     const CONCEPT_PROBLEMS = {
       6: [
-        { q: "What is the value of (2/3) ÷ (4/9)?", opts: ["3/2", "8/27", "2/3", "1/2"], ans: "3/2", exp: "역수를 곱하면 (2/3) × (9/4) = 18/12 = 3/2입니다." },
-        { q: "A car travels 180 miles in 3 hours. What is the unit rate in miles per hour?", opts: ["60 mph", "50 mph", "90 mph", "45 mph"], ans: "60 mph", exp: "180 ÷ 3 = 60이므로 단위율은 시속 60마일입니다." },
-        { q: "What is the Greatest Common Factor (GCF) of 12 and 18?", opts: ["6", "3", "36", "12"], ans: "6", exp: "12와 18의 공약수 중 가장 큰 수는 6입니다." },
-        { q: "Evaluate using Order of Operations: 4 + 3 × 2²", opts: ["16", "28", "14", "10"], ans: "16", exp: "거듭제곱(2²=4) → 곱셈(3×4=12) → 덧셈(4+12=16) 순서입니다." },
-        { q: "What is the value of |-9| + |4|?", opts: ["13", "5", "-5", "-13"], ans: "13", exp: "절댓값은 항상 0 이상이므로 9 + 4 = 13입니다." },
-        { q: "In which quadrant is the point (-4, 5) located?", opts: ["Quadrant II", "Quadrant I", "Quadrant III", "Quadrant IV"], ans: "Quadrant II", exp: "x가 음수(-4)이고 y가 양수(5)인 점은 제2사분면입니다." },
-        { q: "Find the area of a triangle with base 8 cm and height 5 cm.", opts: ["20 cm²", "40 cm²", "13 cm²", "16 cm²"], ans: "20 cm²", exp: "삼각형 넓이 = ½ × 8 × 5 = 20 cm²입니다." },
-        { q: "What is the median of the data set: {3, 7, 9, 12, 15}?", opts: ["9", "7", "12", "9.2"], ans: "9", exp: "크기순으로 정렬했을 때 한가운데 값은 9입니다." }
+        // 1. Dividing Fractions
+        [
+          { q: "What is the value of (2/3) ÷ (4/9)?", opts: ["3/2", "8/27", "2/3", "1/2"], ans: "3/2", exp: "역수를 곱하면 (2/3) × (9/4) = 18/12 = 3/2입니다." },
+          { q: "Evaluate: (3/5) ÷ (6/10)", opts: ["1", "9/25", "2", "3/10"], ans: "1", exp: "(3/5) × (10/6) = 30/30 = 1입니다." },
+          { q: "How many 1/4-cup servings are in 3/2 cups of juice?", opts: ["6", "3", "4", "8"], ans: "6", exp: "(3/2) ÷ (1/4) = (3/2) × 4 = 6입니다." }
+        ],
+        // 2. Ratio & Unit Rate
+        [
+          { q: "A car travels 180 miles in 3 hours. What is the unit rate in miles per hour?", opts: ["60 mph", "50 mph", "90 mph", "45 mph"], ans: "60 mph", exp: "180 ÷ 3 = 60이므로 시속 60마일입니다." },
+          { q: "5 notebooks cost $15. What is the cost of 1 notebook?", opts: ["$3", "$5", "$2", "$4"], ans: "$3", exp: "15 ÷ 5 = $3입니다." },
+          { q: "If a printer prints 240 pages in 4 minutes, how many pages does it print per minute?", opts: ["60", "40", "80", "50"], ans: "60", exp: "240 ÷ 4 = 60페이지입니다." }
+        ],
+        // 3. GCF & LCM
+        [
+          { q: "What is the Greatest Common Factor (GCF) of 12 and 18?", opts: ["6", "3", "36", "12"], ans: "6", exp: "12와 18의 공약수 중 가장 큰 수는 6입니다." },
+          { q: "What is the Least Common Multiple (LCM) of 4 and 6?", opts: ["12", "2", "24", "10"], ans: "12", exp: "4의 배수(4,8,12)와 6의 배수(6,12)의 최소공배수는 12입니다." },
+          { q: "Find the GCF of 16 and 24.", opts: ["8", "4", "48", "16"], ans: "8", exp: "16과 24를 동시에 나누는 가장 큰 수는 8입니다." }
+        ],
+        // 4. Order of Operations
+        [
+          { q: "Evaluate: 4 + 3 × 2²", opts: ["16", "28", "14", "10"], ans: "16", exp: "2²=4 → 3×4=12 → 4+12=16 순서입니다." },
+          { q: "Calculate: (6 + 4) × 3 - 5", opts: ["25", "13", "30", "15"], ans: "25", exp: "괄호(10) → 곱셈(30) → 뺄셈(25) 순서입니다." },
+          { q: "Evaluate: 20 ÷ 4 + 2 × 3", opts: ["11", "21", "10", "15"], ans: "11", exp: "나눗셈(5) + 곱셈(6) = 11입니다." }
+        ],
+        // 5. Integers & Absolute Value
+        [
+          { q: "What is the value of |-9| + |4|?", opts: ["13", "5", "-5", "-13"], ans: "13", exp: "9 + 4 = 13입니다." },
+          { q: "Which integer is greater: -8 or -3?", opts: ["-3", "-8", "Equal", "Cannot tell"], ans: "-3", exp: "수직선에서 오른쪽에 있는 -3이 더 큽니다." },
+          { q: "Evaluate: |-12| - |-5|", opts: ["7", "17", "-7", "-17"], ans: "7", exp: "12 - 5 = 7입니다." }
+        ],
+        // 6. Coordinate Plane
+        [
+          { q: "In which quadrant is the point (-4, 5) located?", opts: ["Quadrant II", "Quadrant I", "Quadrant III", "Quadrant IV"], ans: "Quadrant II", exp: "x < 0, y > 0인 점은 제2사분면입니다." },
+          { q: "What are the coordinates of the origin?", opts: ["(0, 0)", "(1, 1)", "(0, 1)", "(1, 0)"], ans: "(0, 0)", exp: "x축과 y축이 만나는 원점은 (0, 0)입니다." },
+          { q: "Which quadrant contains the point (-2, -7)?", opts: ["Quadrant III", "Quadrant I", "Quadrant II", "Quadrant IV"], ans: "Quadrant III", exp: "x < 0, y < 0인 점은 제3사분면입니다." }
+        ],
+        // 7. Area & Volume
+        [
+          { q: "Find the area of a triangle with base 8 cm and height 5 cm.", opts: ["20 cm²", "40 cm²", "13 cm²", "16 cm²"], ans: "20 cm²", exp: "½ × 8 × 5 = 20 cm²입니다." },
+          { q: "What is the volume of a rectangular prism with l=4, w=3, h=5?", opts: ["60", "12", "47", "20"], ans: "60", exp: "부피 = 4 × 3 × 5 = 60입니다." },
+          { q: "Find the area of a trapezoid with bases 4 and 6, and height 3.", opts: ["15", "30", "12", "18"], ans: "15", exp: "½ × (4 + 6) × 3 = 15입니다." }
+        ],
+        // 8. Mean, Median, Mode, Range
+        [
+          { q: "What is the median of {3, 7, 9, 12, 15}?", opts: ["9", "7", "12", "9.2"], ans: "9", exp: "가운데 값은 9입니다." },
+          { q: "Find the mean of {4, 6, 8, 10}.", opts: ["7", "6", "8", "28"], ans: "7", exp: "(4+6+8+10) ÷ 4 = 28 ÷ 4 = 7입니다." },
+          { q: "What is the range of {2, 5, 9, 14}?", opts: ["12", "9", "7", "14"], ans: "12", exp: "최댓값(14) - 최솟값(2) = 12입니다." }
+        ]
       ],
       7: [
-        { q: "If y = 4x, what is the constant of proportionality (k)?", opts: ["4", "1/4", "1", "0"], ans: "4", exp: "y = kx 형태에서 비례상수 k는 4입니다." },
-        { q: "Use the distributive property to simplify: 3(2x - 5)", opts: ["6x - 15", "6x - 5", "5x - 15", "6x + 15"], ans: "6x - 15", exp: "3×2x = 6x, 3×(-5) = -15입니다." },
-        { q: "Combine like terms: 7x + 4 - 2x + 9", opts: ["5x + 13", "9x + 13", "5x - 5", "18x"], ans: "5x + 13", exp: "x항끼리 (7-2)x = 5x, 상수항끼리 4+9 = 13입니다." },
-        { q: "Solve for x: 3x - 4 = 11", opts: ["x = 5", "x = 7", "x = 3", "x = 15"], ans: "x = 5", exp: "양변에 4를 더하면 3x = 15, 3으로 나누면 x = 5입니다." },
-        { q: "A shirt costs $40 and is on sale for 25% off. What is the discount amount?", opts: ["$10", "$30", "$15", "$25"], ans: "$10", exp: "40 × 0.25 = 10이므로 할인 금액은 $10입니다." },
-        { q: "What is the circumference of a circle with radius r = 7? (Use C = 2πr)", opts: ["14π", "49π", "7π", "28π"], ans: "14π", exp: "C = 2 × π × 7 = 14π입니다." },
-        { q: "Two angles are complementary. If one angle is 38°, what is the other?", opts: ["52°", "142°", "62°", "38°"], ans: "52°", exp: "여각의 합은 90°이므로 90° - 38° = 52°입니다." },
-        { q: "A standard 6-sided die is rolled. What is the probability of rolling a number greater than 4?", opts: ["1/3", "1/2", "1/6", "2/3"], ans: "1/3", exp: "4보다 큰 수는 5, 6 (2개)이므로 2/6 = 1/3입니다." }
+        // 1. Proportionality
+        [
+          { q: "If y = 4x, what is the constant of proportionality (k)?", opts: ["4", "1/4", "1", "0"], ans: "4", exp: "y = kx에서 k = 4입니다." },
+          { q: "If y is proportional to x and y = 15 when x = 3, find k.", opts: ["5", "45", "12", "3"], ans: "5", exp: "k = y/x = 15/3 = 5입니다." },
+          { q: "Which equation represents a proportional relationship?", opts: ["y = 7x", "y = 7x + 2", "y = x²", "y = 7/x"], ans: "y = 7x", exp: "상수항이 없는 y = kx 형태여야 정비례합니다." }
+        ],
+        // 2. Distributive Property
+        [
+          { q: "Simplify: 3(2x - 5)", opts: ["6x - 15", "6x - 5", "5x - 15", "6x + 15"], ans: "6x - 15", exp: "3×2x = 6x, 3×(-5) = -15입니다." },
+          { q: "Expand: -2(x + 4)", opts: ["-2x - 8", "-2x + 8", "-2x + 4", "2x - 8"], ans: "-2x - 8", exp: "음수 -2를 각 항에 곱하면 -2x - 8입니다." },
+          { q: "Simplify: 5(a + 2b)", opts: ["5a + 10b", "5a + 2b", "15ab", "5a + 7b"], ans: "5a + 10b", exp: "5×a + 5×2b = 5a + 10b입니다." }
+        ],
+        // 3. Combining Like Terms
+        [
+          { q: "Combine like terms: 7x + 4 - 2x + 9", opts: ["5x + 13", "9x + 13", "5x - 5", "18x"], ans: "5x + 13", exp: "(7-2)x + (4+9) = 5x + 13입니다." },
+          { q: "Simplify: 3a + 5b - a + 2b", opts: ["2a + 7b", "4a + 7b", "2a + 3b", "9ab"], ans: "2a + 7b", exp: "(3-1)a + (5+2)b = 2a + 7b입니다." },
+          { q: "Simplify: 8y - 3 - 5y + 1", opts: ["3y - 2", "3y + 2", "13y - 2", "3y - 4"], ans: "3y - 2", exp: "(8-5)y + (-3+1) = 3y - 2입니다." }
+        ],
+        // 4. Two-Step Equations
+        [
+          { q: "Solve for x: 3x - 4 = 11", opts: ["x = 5", "x = 7", "x = 3", "x = 15"], ans: "x = 5", exp: "3x = 15 → x = 5입니다." },
+          { q: "Solve for y: 2y + 7 = 19", opts: ["y = 6", "y = 13", "y = 5", "y = 12"], ans: "y = 6", exp: "2y = 12 → y = 6입니다." },
+          { q: "Solve for x: (x / 4) + 2 = 5", opts: ["x = 12", "x = 28", "x = 3", "x = 7"], ans: "x = 12", exp: "x/4 = 3 → x = 12입니다." }
+        ],
+        // 5. Percent Change & Interest
+        [
+          { q: "A $40 shirt is 25% off. What is the discount amount?", opts: ["$10", "$30", "$15", "$25"], ans: "$10", exp: "40 × 0.25 = $10입니다." },
+          { q: "Find the simple interest for P = $200, r = 5%, t = 2 years.", opts: ["$20", "$10", "$200", "$40"], ans: "$20", exp: "I = Prt = 200 × 0.05 × 2 = $20입니다." },
+          { q: "A price increases from $50 to $60. What is the percent increase?", opts: ["20%", "10%", "15%", "25%"], ans: "20%", exp: "(10 ÷ 50) × 100% = 20%입니다." }
+        ],
+        // 6. Circumference & Area
+        [
+          { q: "What is the circumference of a circle with r = 7?", opts: ["14π", "49π", "7π", "28π"], ans: "14π", exp: "C = 2πr = 14π입니다." },
+          { q: "Find the area of a circle with radius r = 6.", opts: ["36π", "12π", "6π", "18π"], ans: "36π", exp: "A = πr² = 36π입니다." },
+          { q: "If a circle has diameter d = 10, what is its radius?", opts: ["5", "20", "10", "2.5"], ans: "5", exp: "반지름 r = d / 2 = 5입니다." }
+        ],
+        // 7. Angle Relationships
+        [
+          { q: "Two angles are complementary. One is 38°. Find the other.", opts: ["52°", "142°", "62°", "38°"], ans: "52°", exp: "90° - 38° = 52°입니다." },
+          { q: "Two angles are supplementary. One is 115°. Find the other.", opts: ["65°", "75°", "25°", "115°"], ans: "65°", exp: "180° - 115° = 65°입니다." },
+          { q: "Two vertical angles measure 3x and 60°. What is x?", opts: ["20", "60", "30", "120"], ans: "20", exp: "맞꼭지각은 같으므로 3x = 60 → x = 20입니다." }
+        ],
+        // 8. Probability
+        [
+          { q: "Probability of rolling > 4 on a 6-sided die?", opts: ["1/3", "1/2", "1/6", "2/3"], ans: "1/3", exp: "5, 6 (2개) → 2/6 = 1/3입니다." },
+          { q: "A bag has 3 red and 7 blue marbles. P(red)?", opts: ["3/10", "7/10", "3/7", "1/3"], ans: "3/10", exp: "전체 10개 중 빨강 3개 → 3/10입니다." },
+          { q: "If P(rain) = 0.3, what is P(no rain)?", opts: ["0.7", "0.3", "0.5", "1.0"], ans: "0.7", exp: "여사건 확률 1 - 0.3 = 0.7입니다." }
+        ]
       ],
       8: [
-        { q: "In the equation y = -3x + 7, what is the y-intercept?", opts: ["7", "-3", "3", "-7"], ans: "7", exp: "y = mx + b에서 y절편 b는 7입니다." },
-        { q: "Find the slope of the line passing through (2, 3) and (6, 11).", opts: ["2", "4", "1/2", "8"], ans: "2", exp: "기울기 m = (11 - 3) / (6 - 2) = 8 / 4 = 2입니다." },
-        { q: "A right triangle has legs a = 6 and b = 8. What is the hypotenuse c?", opts: ["10", "14", "12", "100"], ans: "10", exp: "c² = 6² + 8² = 36 + 64 = 100이므로 c = 10입니다." },
-        { q: "Simplify the expression: x³ · x⁵", opts: ["x⁸", "x¹⁵", "x²", "2x⁸"], ans: "x⁸", exp: "밑이 같을 때 곱셈은 지수끼리 더하므로 3 + 5 = 8입니다." },
-        { q: "Write 0.0052 in scientific notation.", opts: ["5.2 × 10⁻³", "5.2 × 10³", "52 × 10⁻⁴", "0.52 × 10⁻²"], ans: "5.2 × 10⁻³", exp: "소수점을 오른쪽으로 3칸 옮기면 5.2 × 10⁻³입니다." },
-        { q: "Solve the system: x + y = 10 and x - y = 4. What is x?", opts: ["7", "3", "6", "14"], ans: "7", exp: "두 식을 더하면 2x = 14이므로 x = 7입니다." },
-        { q: "Which of the following is an irrational number?", opts: ["√5", "0.75", "-4/3", "√16"], ans: "√5", exp: "√5는 분수로 나타낼 수 없는 순환하지 않는 무한소수(무리수)입니다." },
-        { q: "Find the volume of a cylinder with radius r = 3 and height h = 5. (V = πr²h)", opts: ["45π", "15π", "30π", "75π"], ans: "45π", exp: "V = π × 3² × 5 = 45π입니다." }
+        // 1. Slope-Intercept Form
+        [
+          { q: "In y = -3x + 7, what is the y-intercept?", opts: ["7", "-3", "3", "-7"], ans: "7", exp: "b = 7입니다." },
+          { q: "What is the slope of y = (1/2)x - 4?", opts: ["1/2", "-4", "2", "4"], ans: "1/2", exp: "x의 계수 m = 1/2입니다." },
+          { q: "Write the equation with slope 3 and y-intercept -2.", opts: ["y = 3x - 2", "y = -2x + 3", "y = 3x + 2", "y = x - 2"], ans: "y = 3x - 2", exp: "y = mx + b에 대입하면 y = 3x - 2입니다." }
+        ],
+        // 2. Slope Formula
+        [
+          { q: "Slope through (2, 3) and (6, 11)?", opts: ["2", "4", "1/2", "8"], ans: "2", exp: "(11-3)/(6-2) = 8/4 = 2입니다." },
+          { q: "Slope through (1, 5) and (4, 5)?", opts: ["0", "Undefined", "5", "3"], ans: "0", exp: "y 변화량이 0인 수평선의 기울기는 0입니다." },
+          { q: "Slope through (3, 1) and (3, 7)?", opts: ["Undefined", "0", "6", "1"], ans: "Undefined", exp: "x 변화량이 0이면 정의되지 않습니다." }
+        ],
+        // 3. Pythagorean Theorem
+        [
+          { q: "Right triangle legs a=6, b=8. Find hypotenuse c.", opts: ["10", "14", "12", "100"], ans: "10", exp: "√(36+64) = 10입니다." },
+          { q: "Legs a=5, b=12. Find c.", opts: ["13", "17", "11", "15"], ans: "13", exp: "√(25+144) = 13입니다." },
+          { q: "Hypotenuse c=10, leg a=6. Find leg b.", opts: ["8", "4", "16", "√136"], ans: "8", exp: "b² = 100 - 36 = 64 → b = 8입니다." }
+        ],
+        // 4. Exponent Rules
+        [
+          { q: "Simplify: x³ · x⁵", opts: ["x⁸", "x¹⁵", "x²", "2x⁸"], ans: "x⁸", exp: "지수 덧셈 3+5 = 8입니다." },
+          { q: "Simplify: (x²)⁴", opts: ["x⁸", "x⁶", "x¹⁶", "4x²"], ans: "x⁸", exp: "지수 곱셈 2×4 = 8입니다." },
+          { q: "Evaluate: 7⁰ + 2⁻²", opts: ["5/4", "1/4", "0", "3/4"], ans: "5/4", exp: "7⁰ = 1, 2⁻² = 1/4 → 1 + 1/4 = 5/4입니다." }
+        ],
+        // 5. Scientific Notation
+        [
+          { q: "Write 0.0052 in scientific notation.", opts: ["5.2 × 10⁻³", "5.2 × 10³", "52 × 10⁻⁴", "0.52 × 10⁻²"], ans: "5.2 × 10⁻³", exp: "5.2 × 10⁻³입니다." },
+          { q: "Write 34,000 in scientific notation.", opts: ["3.4 × 10⁴", "3.4 × 10³", "34 × 10³", "0.34 × 10⁵"], ans: "3.4 × 10⁴", exp: "3.4 × 10⁴입니다." },
+          { q: "Convert 2.5 × 10² to standard form.", opts: ["250", "25", "2,500", "0.025"], ans: "250", exp: "2.5 × 100 = 250입니다." }
+        ],
+        // 6. Systems of Equations
+        [
+          { q: "Solve: x + y = 10 and x - y = 4. Find x.", opts: ["7", "3", "6", "14"], ans: "7", exp: "2x = 14 → x = 7입니다." },
+          { q: "How many solutions do two parallel lines have?", opts: ["No solution", "One solution", "Two solutions", "Infinitely many"], ans: "No solution", exp: "평행한 두 직선은 만나지 않으므로 해가 없습니다." },
+          { q: "If y = 2x and x + y = 9, what is x?", opts: ["3", "6", "2", "4.5"], ans: "3", exp: "대입하면 x + 2x = 9 → 3x = 9 → x = 3입니다." }
+        ],
+        // 7. Rational vs Irrational
+        [
+          { q: "Which is an irrational number?", opts: ["√5", "0.75", "-4/3", "√16"], ans: "√5", exp: "√5는 무리수입니다." },
+          { q: "Which is a rational number?", opts: ["0.333...", "π", "√2", "√7"], ans: "0.333...", exp: "순환소수 0.333... = 1/3은 유리수입니다." },
+          { q: "Between which two integers is √20?", opts: ["4 and 5", "3 and 4", "5 and 6", "19 and 21"], ans: "4 and 5", exp: "16 < 20 < 25이므로 4와 5 사이입니다." }
+        ],
+        // 8. 3D Volumes
+        [
+          { q: "Cylinder volume with r=3, h=5?", opts: ["45π", "15π", "30π", "75π"], ans: "45π", exp: "π × 9 × 5 = 45π입니다." },
+          { q: "Cone volume with r=3, h=5?", opts: ["15π", "45π", "30π", "5π"], ans: "15π", exp: "원기둥 부피(45π)의 1/3 = 15π입니다." },
+          { q: "Sphere volume with r=3? (V = 4/3 πr³)", opts: ["36π", "27π", "12π", "108π"], ans: "36π", exp: "(4/3) × π × 27 = 36π입니다." }
+        ]
       ],
       9: [
-        { q: "What is the discriminant of x² - 4x + 4 = 0?", opts: ["0", "16", "-16", "4"], ans: "0", exp: "D = b² - 4ac = (-4)² - 4(1)(4) = 16 - 16 = 0 (중근 1개)입니다." },
-        { q: "What is the vertex of the parabola y = (x - 3)² + 5?", opts: ["(3, 5)", "(-3, 5)", "(3, -5)", "(-3, -5)"], ans: "(3, 5)", exp: "y = a(x - h)² + k의 꼭짓점은 (h, k) = (3, 5)입니다." },
-        { q: "Factor completely: x² - 25", opts: ["(x - 5)(x + 5)", "(x - 5)²", "(x + 5)²", "(x - 25)(x + 1)"], ans: "(x - 5)(x + 5)", exp: "제곱의 차 공식 a² - b² = (a - b)(a + b)를 적용합니다." },
-        { q: "What number must be added to complete the square for x² + 8x + ___?", opts: ["16", "8", "4", "64"], ans: "16", exp: "(8 / 2)² = 4² = 16을 더하면 (x + 4)²가 됩니다." },
-        { q: "Find the 4th term of the arithmetic sequence: 3, 7, 11, ...", opts: ["15", "14", "16", "19"], ans: "15", exp: "공차 d = 4이므로 네 번째 항은 11 + 4 = 15입니다." },
-        { q: "Does y = 50(0.85)ᵗ represent exponential growth or decay?", opts: ["Decay", "Growth", "Linear", "Constant"], ans: "Decay", exp: "밑 0.85가 1보다 작으므로 지수적 감소(Decay)입니다." },
-        { q: "If f(x) = 2x + 1, what is f⁻¹(x)?", opts: ["(x - 1)/2", "2x - 1", "(x + 1)/2", "x/2 - 1"], ans: "(x - 1)/2", exp: "x와 y를 바꿔 x = 2y + 1 → y = (x - 1)/2입니다." },
-        { q: "Solve for x: |x - 2| = 6", opts: ["x = 8 or -4", "x = 8 only", "x = 4 or -8", "x = 6 or -6"], ans: "x = 8 or -4", exp: "x - 2 = 6이면 x = 8, x - 2 = -6이면 x = -4입니다." }
+        [
+          { q: "Discriminant of x² - 4x + 4 = 0?", opts: ["0", "16", "-16", "4"], ans: "0", exp: "D = 16 - 16 = 0입니다." },
+          { q: "How many real solutions if D = 9?", opts: ["2", "1", "0", "3"], ans: "2", exp: "D > 0이면 서로 다른 두 실근을 갖습니다." },
+          { q: "How many real solutions if D = -5?", opts: ["0", "1", "2", "Infinite"], ans: "0", exp: "D < 0이면 실근이 없습니다." }
+        ],
+        [
+          { q: "Vertex of y = (x - 3)² + 5?", opts: ["(3, 5)", "(-3, 5)", "(3, -5)", "(-3, -5)"], ans: "(3, 5)", exp: "(h, k) = (3, 5)입니다." },
+          { q: "Axis of symmetry of y = (x + 2)² - 1?", opts: ["x = -2", "x = 2", "x = -1", "y = -1"], ans: "x = -2", exp: "꼭짓점 x좌표 x = -2입니다." },
+          { q: "Does y = -2x² + 4 open upward or downward?", opts: ["Downward", "Upward", "Left", "Right"], ans: "Downward", exp: "a = -2 < 0이므로 아래로 열립니다." }
+        ],
+        [
+          { q: "Factor: x² - 25", opts: ["(x-5)(x+5)", "(x-5)²", "(x+5)²", "(x-25)(x+1)"], ans: "(x-5)(x+5)", exp: "제곱의 차 공식입니다." },
+          { q: "Factor: 4x² - 9", opts: ["(2x-3)(2x+3)", "(2x-3)²", "(4x-3)(x+3)", "(2x+3)²"], ans: "(2x-3)(2x+3)", exp: "(2x)² - 3²입니다." },
+          { q: "Expand: (x - 6)(x + 6)", opts: ["x² - 36", "x² + 36", "x² - 12x + 36", "x² - 12"], ans: "x² - 36", exp: "a² - b² = x² - 36입니다." }
+        ],
+        [
+          { q: "Complete the square: x² + 8x + ___", opts: ["16", "8", "4", "64"], ans: "16", exp: "(8/2)² = 16입니다." },
+          { q: "Complete the square: x² - 6x + ___", opts: ["9", "-9", "6", "36"], ans: "9", exp: "(-6/2)² = 9입니다." },
+          { q: "Complete the square: x² + 10x + ___", opts: ["25", "10", "5", "100"], ans: "25", exp: "(10/2)² = 25입니다." }
+        ],
+        [
+          { q: "4th term of arithmetic sequence 3, 7, 11, ...?", opts: ["15", "14", "16", "19"], ans: "15", exp: "공차 d = 4 → 11 + 4 = 15입니다." },
+          { q: "4th term of geometric sequence 2, 6, 18, ...?", opts: ["54", "36", "24", "72"], ans: "54", exp: "공비 r = 3 → 18 × 3 = 54입니다." },
+          { q: "Common difference of 10, 7, 4, 1, ...?", opts: ["-3", "3", "-7", "10"], ans: "-3", exp: "7 - 10 = -3입니다." }
+        ],
+        [
+          { q: "Is y = 50(0.85)ᵗ growth or decay?", opts: ["Decay", "Growth", "Linear", "Constant"], ans: "Decay", exp: "0.85 < 1이므로 감소(Decay)입니다." },
+          { q: "What is the initial value of y = 120(1.05)ᵗ?", opts: ["120", "1.05", "5%", "126"], ans: "120", exp: "t=0일 때 값 120입니다." },
+          { q: "What is the growth rate in y = 100(1.08)ᵗ?", opts: ["8%", "1.08%", "108%", "0.8%"], ans: "8%", exp: "1.08 - 1 = 0.08 = 8%입니다." }
+        ],
+        [
+          { q: "If f(x) = 2x + 1, find f⁻¹(x).", opts: ["(x-1)/2", "2x-1", "(x+1)/2", "x/2-1"], ans: "(x-1)/2", exp: "y = (x-1)/2입니다." },
+          { q: "If f(x) = x² and g(x) = x + 3, find f(g(1)).", opts: ["16", "4", "10", "7"], ans: "16", exp: "g(1)=4 → f(4)=16입니다." },
+          { q: "Inverse functions are symmetric across which line?", opts: ["y = x", "y = -x", "x-axis", "y-axis"], ans: "y = x", exp: "y = x 직선에 대칭입니다." }
+        ],
+        [
+          { q: "Solve: |x - 2| = 6", opts: ["8 or -4", "8 only", "4 or -8", "6 or -6"], ans: "8 or -4", exp: "x-2 = ±6 → 8 또는 -4입니다." },
+          { q: "Solve: |x| = -3", opts: ["No solution", "3", "-3", "3 or -3"], ans: "No solution", exp: "절댓값은 음수가 될 수 없습니다." },
+          { q: "Solve: |2x| = 10", opts: ["5 or -5", "5 only", "10 or -10", "20"], ans: "5 or -5", exp: "x = ±5입니다." }
+        ]
       ],
       10: [
-        { q: "In a right triangle, opposite = 3 and hypotenuse = 5. What is sin θ?", opts: ["3/5", "4/5", "3/4", "5/3"], ans: "3/5", exp: "sin θ = Opposite / Hypotenuse = 3/5입니다." },
-        { q: "What is the exact value of tan(45°)?", opts: ["1", "√3", "1/2", "√2/2"], ans: "1", exp: "45-45-90 직각삼각형에서 변의 비는 1:1:√2이므로 tan 45° = 1입니다." },
-        { q: "Which law is used when you know two angles and one side of a non-right triangle?", opts: ["Law of Sines", "Law of Cosines", "Pythagorean Theorem", "Midpoint Formula"], ans: "Law of Sines", exp: "두 각과 한 변을 알 때는 사인법칙(Law of Sines)을 씁니다." },
-        { q: "What does the Law of Cosines simplify to when angle C = 90°?", opts: ["a² + b² = c²", "a + b = c", "a² - b² = c²", "c = 2ab"], ans: "a² + b² = c²", exp: "cos 90° = 0이므로 피타고라스 정리 a² + b² = c²이 됩니다." },
-        { q: "Find the midpoint between (2, 4) and (8, 10).", opts: ["(5, 7)", "(6, 6)", "(10, 14)", "(4, 5)"], ans: "(5, 7)", exp: "((2+8)/2, (4+10)/2) = (5, 7)입니다." },
-        { q: "Find the arc length of a circle with r = 6 and central angle θ = π/3.", opts: ["2π", "6π", "π", "3π"], ans: "2π", exp: "호의 길이 l = rθ = 6 × (π/3) = 2π입니다." },
-        { q: "A central angle measures 110°. What is the inscribed angle intercepting the same arc?", opts: ["55°", "110°", "220°", "70°"], ans: "55°", exp: "같은 호에 대한 원주각은 중심각의 절반(110° ÷ 2 = 55°)입니다." },
-        { q: "What is the contrapositive of 'If p, then q'?", opts: ["If not q, then not p", "If q, then p", "If not p, then not q", "p if and only if q"], ans: "If not q, then not p", exp: "대우는 가정과 결론의 위치를 바꾸고 모두 부정한 ~q → ~p입니다." }
+        [
+          { q: "Opposite = 3, hypotenuse = 5. Find sin θ.", opts: ["3/5", "4/5", "3/4", "5/3"], ans: "3/5", exp: "O/H = 3/5입니다." },
+          { q: "Adjacent = 4, hypotenuse = 5. Find cos θ.", opts: ["4/5", "3/5", "4/3", "5/4"], ans: "4/5", exp: "A/H = 4/5입니다." },
+          { q: "Opposite = 3, adjacent = 4. Find tan θ.", opts: ["3/4", "4/3", "3/5", "4/5"], ans: "3/4", exp: "O/A = 3/4입니다." }
+        ],
+        [
+          { q: "Exact value of tan(45°)?", opts: ["1", "√3", "1/2", "√2/2"], ans: "1", exp: "tan 45° = 1입니다." },
+          { q: "Exact value of sin(30°)?", opts: ["1/2", "√3/2", "1", "√2/2"], ans: "1/2", exp: "sin 30° = 1/2입니다." },
+          { q: "Exact value of cos(60°)?", opts: ["1/2", "√3/2", "0", "1"], ans: "1/2", exp: "cos 60° = 1/2입니다." }
+        ],
+        [
+          { q: "Two angles and one side known → which law?", opts: ["Law of Sines", "Law of Cosines", "Pythagorean", "Midpoint"], ans: "Law of Sines", exp: "사인법칙을 사용합니다." },
+          { q: "Formula for Law of Sines?", opts: ["a/sinA = b/sinB", "a²+b²=c²", "sinA+cosA=1", "ab=cd"], ans: "a/sinA = b/sinB", exp: "변과 대각 사인의 비가 일정합니다." },
+          { q: "If sinA/a = 1/4, what is sinB/b?", opts: ["1/4", "4", "1/2", "2"], ans: "1/4", exp: "모든 변과 대각의 비가 같습니다." }
+        ],
+        [
+          { q: "Law of Cosines when C = 90°?", opts: ["a²+b²=c²", "a+b=c", "a²-b²=c²", "c=2ab"], ans: "a²+b²=c²", exp: "cos 90° = 0입니다." },
+          { q: "When do you use the Law of Cosines?", opts: ["SAS or SSS", "AAA", "One angle only", "Right angle only"], ans: "SAS or SSS", exp: "두 변·끼인각 또는 세 변을 알 때 씁니다." },
+          { q: "What is cos(90°)?", opts: ["0", "1", "-1", "1/2"], ans: "0", exp: "cos 90° = 0입니다." }
+        ],
+        [
+          { q: "Midpoint between (2, 4) and (8, 10)?", opts: ["(5, 7)", "(6, 6)", "(10, 14)", "(4, 5)"], ans: "(5, 7)", exp: "((2+8)/2, (4+10)/2) = (5, 7)입니다." },
+          { q: "Distance between (0, 0) and (3, 4)?", opts: ["5", "7", "1", "25"], ans: "5", exp: "√(9+16) = 5입니다." },
+          { q: "Distance between (1, 2) and (4, 6)?", opts: ["5", "7", "3", "4"], ans: "5", exp: "√(3²+4²) = 5입니다." }
+        ],
+        [
+          { q: "Arc length for r = 6, θ = π/3?", opts: ["2π", "6π", "π", "3π"], ans: "2π", exp: "l = rθ = 6 × π/3 = 2π입니다." },
+          { q: "Sector area for r = 4, θ = π/2?", opts: ["4π", "8π", "2π", "16π"], ans: "4π", exp: "A = ½ × 16 × (π/2) = 4π입니다." },
+          { q: "Convert 180° to radians.", opts: ["π", "2π", "π/2", "π/4"], ans: "π", exp: "180° = π 라디안입니다." }
+        ],
+        [
+          { q: "Central angle = 110°. Inscribed angle = ?", opts: ["55°", "110°", "220°", "70°"], ans: "55°", exp: "절반인 55°입니다." },
+          { q: "Inscribed angle on a semicircle?", opts: ["90°", "180°", "45°", "60°"], ans: "90°", exp: "180°의 절반인 90°입니다." },
+          { q: "Inscribed angle = 35°. Central angle = ?", opts: ["70°", "35°", "17.5°", "145°"], ans: "70°", exp: "두 배인 70°입니다." }
+        ],
+        [
+          { q: "Contrapositive of 'p → q'?", opts: ["~q → ~p", "q → p", "~p → ~q", "p ↔ q"], ans: "~q → ~p", exp: "바꾸고 모두 부정한 ~q → ~p입니다." },
+          { q: "Converse of 'p → q'?", opts: ["q → p", "~q → ~p", "~p → ~q", "p → ~q"], ans: "q → p", exp: "가정과 결론의 위치만 바꾼 것입니다." },
+          { q: "If p → q is true, which MUST also be true?", opts: ["~q → ~p", "q → p", "~p → ~q", "None"], ans: "~q → ~p", exp: "원명제와 대우는 항상 참/거짓이 같습니다." }
+        ]
       ],
       11: [
-        { q: "Evaluate: log₂(32)", opts: ["5", "4", "6", "16"], ans: "5", exp: "2⁵ = 32이므로 log₂(32) = 5입니다." },
-        { q: "Which expression is equal to log₃(7) using the change of base formula?", opts: ["ln(7) / ln(3)", "ln(3) / ln(7)", "log(21)", "3 ln(7)"], ans: "ln(7) / ln(3)", exp: "밑의 변환 공식 logₐb = ln(b) / ln(a)를 적용합니다." },
-        { q: "Simplify: (3 + 2i)(3 - 2i)", opts: ["13", "5", "9 - 4i", "9 + 4i"], ans: "13", exp: "3² - (2i)² = 9 - (-4) = 13입니다." },
-        { q: "How many ways can you choose 2 students from a group of 5 (order does not matter)?", opts: ["10", "20", "25", "5"], ans: "10", exp: "순서가 상관없으므로 조합 ₅C₂ = (5×4)/2 = 10입니다." },
-        { q: "Find the determinant of the matrix [[4, 2], [3, 5]].", opts: ["14", "26", "6", "20"], ans: "14", exp: "det = ad - bc = (4×5) - (2×3) = 20 - 6 = 14입니다." },
-        { q: "What is the amplitude of y = -4 sin(2x)?", opts: ["4", "-4", "2", "π"], ans: "4", exp: "진폭은 |A| = |-4| = 4입니다." },
-        { q: "Which conic section is represented by x²/9 + y²/4 = 1?", opts: ["Ellipse", "Hyperbola", "Parabola", "Circle"], ans: "Ellipse", exp: "x²/a² + y²/b² = 1 (a ≠ b) 형태는 타원(Ellipse)입니다." },
-        { q: "Evaluate the sum ∑k from k = 1 to 10.", opts: ["55", "50", "45", "100"], ans: "55", exp: "공식 n(n+1)/2 = 10×11/2 = 55입니다." }
+        [
+          { q: "Evaluate: log₂(32)", opts: ["5", "4", "6", "16"], ans: "5", exp: "2⁵ = 32입니다." },
+          { q: "Evaluate: log₁₀(1000)", opts: ["3", "2", "10", "100"], ans: "3", exp: "10³ = 1000입니다." },
+          { q: "Simplify: log(a) + log(b)", opts: ["log(ab)", "log(a+b)", "log(a/b)", "log(aᵇ)"], ans: "log(ab)", exp: "로그의 합은 진수의 곱입니다." }
+        ],
+        [
+          { q: "log₃(7) using change of base?", opts: ["ln(7)/ln(3)", "ln(3)/ln(7)", "log(21)", "3ln(7)"], ans: "ln(7)/ln(3)", exp: "밑의 변환 공식입니다." },
+          { q: "What is the base of ln(x)?", opts: ["e", "10", "2", "x"], ans: "e", exp: "자연로그의 밑은 e입니다." },
+          { q: "Evaluate: ln(e⁴)", opts: ["4", "e", "1", "4e"], ans: "4", exp: "ln(eⁿ) = n입니다." }
+        ],
+        [
+          { q: "Simplify: (3 + 2i)(3 - 2i)", opts: ["13", "5", "9 - 4i", "9 + 4i"], ans: "13", exp: "9 + 4 = 13입니다." },
+          { q: "What is i²?", opts: ["-1", "1", "i", "0"], ans: "-1", exp: "허수단위 정의에 따라 i² = -1입니다." },
+          { q: "What is the conjugate of 5 - 7i?", opts: ["5 + 7i", "-5 - 7i", "-5 + 7i", "7 - 5i"], ans: "5 + 7i", exp: "허수부 부호만 바꿉니다." }
+        ],
+        [
+          { q: "Choose 2 from 5 (order doesn't matter)?", opts: ["10", "20", "25", "5"], ans: "10", exp: "₅C₂ = 10입니다." },
+          { q: "Arrange 3 books in a row (order matters)?", opts: ["6", "3", "9", "1"], ans: "6", exp: "3! = 3×2×1 = 6입니다." },
+          { q: "Evaluate: 4!", opts: ["24", "16", "10", "12"], ans: "24", exp: "4×3×2×1 = 24입니다." }
+        ],
+        [
+          { q: "Determinant of [[4, 2], [3, 5]]?", opts: ["14", "26", "6", "20"], ans: "14", exp: "20 - 6 = 14입니다." },
+          { q: "When does a 2×2 matrix have NO inverse?", opts: ["det = 0", "det = 1", "det > 0", "det < 0"], ans: "det = 0", exp: "행렬식이 0이면 역행렬이 없습니다." },
+          { q: "Determinant of the 2×2 identity matrix?", opts: ["1", "0", "2", "-1"], ans: "1", exp: "1×1 - 0×0 = 1입니다." }
+        ],
+        [
+          { q: "Amplitude of y = -4 sin(2x)?", opts: ["4", "-4", "2", "π"], ans: "4", exp: "|-4| = 4입니다." },
+          { q: "Period of y = sin(2x)?", opts: ["π", "2π", "π/2", "4π"], ans: "π", exp: "2π / 2 = π입니다." },
+          { q: "Period of y = cos(x)?", opts: ["2π", "π", "π/2", "1"], ans: "2π", exp: "기본 코사인 주기는 2π입니다." }
+        ],
+        [
+          { q: "Conic: x²/9 + y²/4 = 1", opts: ["Ellipse", "Hyperbola", "Parabola", "Circle"], ans: "Ellipse", exp: "더하기 형태(a≠b)는 타원입니다." },
+          { q: "Conic: x²/9 - y²/4 = 1", opts: ["Hyperbola", "Ellipse", "Parabola", "Circle"], ans: "Hyperbola", exp: "빼기 형태는 쌍곡선입니다." },
+          { q: "Conic: x² + y² = 16", opts: ["Circle", "Ellipse", "Hyperbola", "Line"], ans: "Circle", exp: "반지름이 4인 원입니다." }
+        ],
+        [
+          { q: "Evaluate ∑k from k=1 to 10.", opts: ["55", "50", "45", "100"], ans: "55", exp: "10×11/2 = 55입니다." },
+          { q: "Evaluate ∑k from k=1 to 5.", opts: ["15", "10", "20", "25"], ans: "15", exp: "1+2+3+4+5 = 15입니다." },
+          { q: "Infinite geometric series with a=1, r=1/2?", opts: ["2", "1", "1/2", "Diverges"], ans: "2", exp: "1 / (1 - 1/2) = 2입니다." }
+        ]
       ],
       12: [
-        { q: "Find the derivative f'(x) if f(x) = 4x³.", opts: ["12x²", "4x²", "12x³", "x⁴"], ans: "12x²", exp: "거듭제곱 미분법 d/dx(4x³) = 4·3x² = 12x²입니다." },
-        { q: "What is the derivative of f(x) = x · eˣ using the product rule?", opts: ["eˣ + x·eˣ", "eˣ", "x·eˣ", "2x·eˣ"], ans: "eˣ + x·eˣ", exp: "(fg)' = f'g + fg' = 1·eˣ + x·eˣ입니다." },
-        { q: "Find d/dx of sin(5x) using the chain rule.", opts: ["5cos(5x)", "cos(5x)", "-5cos(5x)", "5sin(5x)"], ans: "5cos(5x)", exp: "겉미분 cos(5x) × 속미분 5 = 5cos(5x)입니다." },
-        { q: "Where does a curve have a possible inflection point?", opts: ["Where f''(x) = 0", "Where f(x) = 0", "Where f'(x) > 0", "At x = 1 always"], ans: "Where f''(x) = 0", exp: "변곡점은 2차 도함수 f''(x) = 0이 되며 부호가 바뀌는 지점입니다." },
-        { q: "Evaluate the definite integral: ∫₀³ 2x dx", opts: ["9", "6", "3", "18"], ans: "9", exp: "원시함수 [x²]₀³ = 3² - 0² = 9입니다." },
-        { q: "Which formula represents integration by parts?", opts: ["∫u dv = uv - ∫v du", "∫u dv = uv + ∫v du", "(uv)' = u'v + uv'", "d/dx(uⁿ) = nuⁿ⁻¹"], ans: "∫u dv = uv - ∫v du", exp: "부분적분법의 공식은 ∫u dv = uv - ∫v du입니다." },
-        { q: "If the dot product u · v = 0 (for non-zero vectors), what is the angle between them?", opts: ["90°", "0°", "180°", "45°"], ans: "90°", exp: "두 벡터의 내적이 0이면 서로 수직(90°)입니다." },
-        { q: "The mean is μ = 80 and standard deviation is σ = 5. What is the Z-score for x = 90?", opts: ["2", "1", "-2", "10"], ans: "2", exp: "Z = (90 - 80) / 5 = 10 / 5 = 2입니다." }
+        [
+          { q: "Find f'(x) for f(x) = 4x³.", opts: ["12x²", "4x²", "12x³", "x⁴"], ans: "12x²", exp: "4·3x² = 12x²입니다." },
+          { q: "Find d/dx of 7 (a constant).", opts: ["0", "7", "1", "7x"], ans: "0", exp: "상수의 도함수는 0입니다." },
+          { q: "Find f'(x) for f(x) = x⁵.", opts: ["5x⁴", "5x⁵", "x⁴", "4x⁵"], ans: "5x⁴", exp: "5x⁴입니다." }
+        ],
+        [
+          { q: "d/dx of x · eˣ (product rule)?", opts: ["eˣ + x·eˣ", "eˣ", "x·eˣ", "2x·eˣ"], ans: "eˣ + x·eˣ", exp: "1·eˣ + x·eˣ입니다." },
+          { q: "d/dx of eˣ?", opts: ["eˣ", "x·eˣ⁻¹", "ln(x)", "1"], ans: "eˣ", exp: "eˣ의 미분은 자기 자신입니다." },
+          { q: "Quotient rule numerator for (f/g)'?", opts: ["f'g - fg'", "f'g + fg'", "fg' - f'g", "f' / g'"], ans: "f'g - fg'", exp: "(f'g - fg') / g²입니다." }
+        ],
+        [
+          { q: "d/dx of sin(5x)?", opts: ["5cos(5x)", "cos(5x)", "-5cos(5x)", "5sin(5x)"], ans: "5cos(5x)", exp: "겉미분×속미분입니다." },
+          { q: "d/dx of (x + 1)³?", opts: ["3(x+1)²", "(x+1)²", "3x²", "3(x+1)"], ans: "3(x+1)²", exp: "3(x+1)²·1입니다." },
+          { q: "d/dx of cos(2x)?", opts: ["-2sin(2x)", "2sin(2x)", "-sin(2x)", "cos(2x)"], ans: "-2sin(2x)", exp: "cos 미분은 -sin입니다." }
+        ],
+        [
+          { q: "Possible inflection point condition?", opts: ["f''(x) = 0", "f(x) = 0", "f'(x) > 0", "x = 1"], ans: "f''(x) = 0", exp: "2차 도함수가 0인 곳입니다." },
+          { q: "Critical point condition?", opts: ["f'(x) = 0 or undefined", "f(x) = 0", "f''(x) = 0", "x = 0"], ans: "f'(x) = 0 or undefined", exp: "1차 도함수가 0 또는 미정의입니다." },
+          { q: "If f''(x) > 0, the graph is concave...?", opts: ["Up", "Down", "Linear", "Vertical"], ans: "Up", exp: "아래로 볼록(concave up)입니다." }
+        ],
+        [
+          { q: "Evaluate ∫₀³ 2x dx", opts: ["9", "6", "3", "18"], ans: "9", exp: "[x²]₀³ = 9입니다." },
+          { q: "Evaluate ∫₀² 3x² dx", opts: ["8", "6", "12", "4"], ans: "8", exp: "[x³]₀² = 8입니다." },
+          { q: "Indefinite integral ∫ 1 dx?", opts: ["x + C", "1 + C", "0", "x² + C"], ans: "x + C", exp: "적분상수 C를 붙입니다." }
+        ],
+        [
+          { q: "Integration by parts formula?", opts: ["∫u dv = uv - ∫v du", "∫u dv = uv + ∫v du", "(uv)' = u'v + uv'", "d/dx(uⁿ)=nuⁿ⁻¹"], ans: "∫u dv = uv - ∫v du", exp: "곱의 미분법 역응용입니다." },
+          { q: "Integration by parts comes from which derivative rule?", opts: ["Product rule", "Chain rule", "Power rule", "Quotient rule"], ans: "Product rule", exp: "곱의 미분법에서 유도됩니다." },
+          { q: "Which integral is best solved by integration by parts?", opts: ["∫ x·eˣ dx", "∫ 2x dx", "∫ 5 dx", "∫ x² dx"], ans: "∫ x·eˣ dx", exp: "두 함수의 곱 적분에 사용합니다." }
+        ],
+        [
+          { q: "If u · v = 0 (non-zero), angle between them?", opts: ["90°", "0°", "180°", "45°"], ans: "90°", exp: "수직(직교)합니다." },
+          { q: "Dot product of (1, 2) and (3, 4)?", opts: ["11", "10", "14", "5"], ans: "11", exp: "1×3 + 2×4 = 3 + 8 = 11입니다." },
+          { q: "Magnitude of vector (3, 4)?", opts: ["5", "7", "12", "25"], ans: "5", exp: "√(3² + 4²) = 5입니다." }
+        ],
+        [
+          { q: "μ = 80, σ = 5, x = 90. Find Z-score.", opts: ["2", "1", "-2", "10"], ans: "2", exp: "(90-80)/5 = 2입니다." },
+          { q: "What is the Z-score of the mean itself?", opts: ["0", "1", "-1", "μ"], ans: "0", exp: "(μ - μ) / σ = 0입니다." },
+          { q: "If μ = 50, σ = 10, x = 40, find Z.", opts: ["-1", "1", "-10", "0"], ans: "-1", exp: "(40-50)/10 = -1입니다." }
+        ]
       ]
     };
+
+let activeProbIdx = {};
 
     function renderConceptsPage() {
       document.getElementById("concept-grade-pills").innerHTML = [6,7,8,9,10,11,12].map(g => `
@@ -1125,7 +1375,10 @@
       const probs = CONCEPT_PROBLEMS[activeConceptGrade] || [];
 
       document.getElementById("concepts-list").innerHTML = list.map((c, idx) => {
-        const p = probs[idx];
+        const pList = probs[idx] || [];
+        const key = `${activeConceptGrade}-${idx}`;
+        const pIdx = activeProbIdx[key] || 0;
+        const p = pList[pIdx];
         return `
         <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3 flex flex-col justify-between">
           <div class="space-y-2">
@@ -1138,23 +1391,60 @@
             <div class="text-xs text-slate-500"><span class="font-bold text-slate-700">예제:</span> ${c.example}</div>
             ${p ? `
               <button onclick="toggleConceptQuiz(${activeConceptGrade}, ${idx})" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition cursor-pointer">
-                📝 Apply Concept (영어 문제 풀기)
+                📝 Apply Concept (영어 문제 ${pList.length}개 풀기)
               </button>
-              <div id="cp-box-${activeConceptGrade}-${idx}" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                <p class="text-sm font-bold text-slate-800">Q. ${p.q}</p>
+              <div id="cp-box-${key}" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center gap-1.5">
+                  ${pList.map((_, i) => `
+                    <button onclick="selectConceptSubProb(${activeConceptGrade}, ${idx}, ${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${i === pIdx ? "bg-indigo-600 text-white" : "bg-white border border-slate-300 text-slate-600 hover:bg-slate-100"}">Q${i + 1}</button>
+                  `).join("")}
+                </div>
+                <p class="text-sm font-bold text-slate-800">Q${pIdx + 1}. ${p.q}</p>
                 <div class="grid grid-cols-2 gap-2">
                   ${p.opts.map(opt => `
-                    <button onclick="checkConceptQuiz(this, ${activeConceptGrade}, ${idx}, '${opt.replace(/'/g, "\\'")}')" class="cp-opt-${activeConceptGrade}-${idx} px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-indigo-50 text-xs font-semibold text-slate-700 text-left transition cursor-pointer">
+                    <button onclick="checkConceptQuiz(this, ${activeConceptGrade}, ${idx}, ${pIdx}, '${opt.replace(/'/g, "\\'")}')" class="cp-opt-${key} px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-indigo-50 text-xs font-semibold text-slate-700 text-left transition cursor-pointer">
                       ${opt}
                     </button>
                   `).join("")}
                 </div>
-                <div id="cp-fb-${activeConceptGrade}-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+                <div id="cp-fb-${key}" class="hidden text-xs p-2.5 rounded-lg"></div>
               </div>
             ` : ""}
           </div>
         </article>
       `}).join("");
+    }
+
+    function toggleConceptQuiz(g, idx) {
+      const box = document.getElementById(`cp-box-${g}-${idx}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function selectConceptSubProb(g, idx, pIdx) {
+      activeProbIdx[`${g}-${idx}`] = pIdx;
+      renderConceptsPage();
+      const box = document.getElementById(`cp-box-${g}-${idx}`);
+      if (box) box.classList.remove("hidden");
+    }
+
+    function checkConceptQuiz(btn, g, idx, pIdx, selected) {
+      const p = ((CONCEPT_PROBLEMS[g] || [])[idx] || [])[pIdx];
+      if (!p) return;
+      const key = `${g}-${idx}`;
+      const isRight = selected === p.ans;
+      document.querySelectorAll(`.cp-opt-${key}`).forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === p.ans) {
+          b.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-800");
+        }
+      });
+      if (!isRight) btn.classList.add("bg-red-100", "border-red-500", "text-red-800");
+      if (isRight) addXp(15);
+
+      const fb = document.getElementById(`cp-fb-${key}`);
+      fb.className = `text-xs p-2.5 rounded-lg border ${isRight ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-red-50 border-red-200 text-red-800"}`;
+      fb.innerHTML = `<p class="font-bold mb-0.5">${isRight ? "✅ Correct! (+15 XP & 코인)" : `❌ Incorrect! Answer: ${p.ans}`}</p><p class="text-slate-600">${p.exp}</p>`;
+      fb.classList.remove("hidden");
     }
 
     function toggleConceptQuiz(g, idx) {
